@@ -27,18 +27,34 @@ def parse_challenge(filename: str) -> object:
     """
     Game1 = Game()
 
-    with open(filename, 'r') as f:
+    with open("./challenges/b_busy_day.in", 'r') as f:
 
 
 
-        # Lire la première ligne et la découper
+        # line 1 - MAP PARAMETERS/DRONE/TURN -  parse
         height, width, nb_drone, turn, max_drone = [int(v) for v in f.readline().split()] #first line
-        nb_products = [int(v) for v in f.readline().split()] #second line
-        products = [int(v) for v in f.readline().split()]
+        Game1.height = height
+        Game1.width = width
+        Game1.nb_drone = nb_drone
+        Game1.turn = turn
+        Game1.max_drone = max_drone
 
+        # line 2 - NB PRODUCTS - parse
+        nb_products = [int(v) for v in f.readline().split()] #second line
+        Game1.nb_products = nb_products
+
+        # line 3 - PRODUCT-TYPE - parse
+        products = [int(v) for v in f.readline().split()]
+        i = 1
+        for j in products:
+            Game1.products[i] = j
+            i += 1
+
+        # part 4 - NB WAREHOUSE - parse
         nb_warehouse = [int(v) for v in f.readline().split()]
         Game1.nb_warehouse = nb_warehouse
 
+        # part 5 - WAREHOUSE - parse
         for i in range(1, Game1.nb_warehouse[0]+1) :
             warehouse_coord = [int(v) for v in f.readline().split()]
             Game1.warehouse[i] = {}
@@ -49,44 +65,23 @@ def parse_challenge(filename: str) -> object:
                 Game1.warehouse[i][n] = j
                 n += 1
 
+        # part 6 - NB ORDERS - parse
+        nb_orders = [int(v) for v in f.readline().split()]
+        Game1.nb_orders = nb_orders
+
+        # part 7 - ORDERS - parse
+        for i in range(1, Game1.nb_orders[0]+1) :
+
+            orders_coord = [int(v) for v in f.readline().split()]
+            Game1.orders[i] = {}
+            Game1.orders[i]['coord'] = orders_coord
+
+            nb_order_products = [int(v) for v in f.readline().split()]
+            Game1.orders[i]['nb_products'] = nb_order_products
+
+            order_products = [int(v) for v in f.readline().split()]
+            Game1.orders[i]['products'] = order_products
+            print(order_products)
 
         print(Game1.warehouse)
-        #warehouse_coord = [int(v) for v in f.readline().split()]
-        # ... qsdfjkbqsdkdjfqebirg hqerghergergrg
-
-    # print(data)
-    #print(products)
-    #print(products)
-
-
-
-    # 1 line parse
-    Game1.height = height
-    Game1.width = width
-    Game1.nb_drone = nb_drone
-    Game1.turn = turn
-    Game1.max_drone = max_drone
-
-    # print(Game1.height)
-    # print(Game1.width)
-    # print(Game1.nb_drone)
-    # print(Game1.turn)
-    # print(Game1.max_drone)
-
-    # 2 line parse
-    Game1.nb_products = nb_products
-
-
-    # 3 part parse
-    i = 1
-    for j in products:
-        Game1.products[i] = j
-        i+=1
-
-    print(Game1.products)
-
-    # 4 part parse
-    Game1.nb_warehouse = nb_warehouse
-
-    # 5 part parse
 
