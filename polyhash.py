@@ -18,6 +18,7 @@ if __name__ == "__main__":
     # https://docs.python.org/3/library/argparse.html
 
     import argparse
+
     parser = argparse.ArgumentParser(description='Solve Poly# challenge.')
     parser.add_argument('challenge', type=str,
                         help='challenge definition filename',

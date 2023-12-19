@@ -4,6 +4,7 @@
 """Module de parsing des fichiers d'entrée pour la mise en oeuvre du projet Poly#.
 """
 
+
 def parse_challenge(filename: str) -> object:
     """Lit un fichier de challenge et extrait les informations nécessaires.
 
@@ -12,8 +13,6 @@ def parse_challenge(filename: str) -> object:
     """
     with open(filename, 'r') as f:
         # Lire la première ligne et la découper
-        rows, columns, drone_count, deadline, max_load = [ int(v)
-                                                           for v in f.readline().split() ]
+        rows, columns, drone_count, deadline, max_load = [int(v) for v in f.readline().split()]
         # ...
-
-    return challenge
+    ...

@@ -4,7 +4,16 @@
 """Module de résolution du projet Poly#.
 """
 
+
 def solve(challenge):
     """Résout un challenge donné.
     """
-    return a_solution
+    ...
+
+
+def score_solution(t):
+    ...
+
+
+def save_solution(t, r):
+    ...
