@@ -17,7 +17,8 @@ La syntaxe générale/minimale est
 L'équipe
 ========
 
-À compléter par chaque personne: 1 ligne par personne, indiquant le nom et l'adresse mail de la personne (et vous pouvez supprimer cette ligne ensuite). L'objectif dans le premier TP est de provoquer des conflits d'édition, qui surviennent quand un même fichier est modifié au même endroit par plusieurs personnes.
+Florian Mauberger - florian.mauberger@etu.univ-nantes.fr
 
-- qui ?
-- et encore ?
+Henri Jacquet - henri.jacquet@etu.univ-nantes.fr
+
+Benjamin Guillaumat - benjamin.guillaumat-tailliet@etu.univ-nantes.fr
