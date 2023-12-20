@@ -6,7 +6,7 @@
 
 # Vous pouvez structurer votre code en modules pour améliorer la
 # compréhension et faciliter le travail collaboratif
-from polyparser import parse_challenge
+from polyparser import parse_challenge, Game
 from polysolver import solve, score_solution, save_solution
 
 if __name__ == "__main__":
@@ -28,7 +28,10 @@ if __name__ == "__main__":
                         metavar="sortie.txt")
     args = parser.parse_args()
 
-    challenge = parse_challenge(args.challenge)
+    challenge: Game = parse_challenge(args.challenge)
+    # print(f"challege: {challenge}")
+    # print(f"height: {challenge.height}")
+    print(f"{challenge.nb_warehouse}")
     solution = solve(challenge)
     if args.output is not None:
         # Sauvegarder le fichier généré
