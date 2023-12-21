@@ -15,3 +15,6 @@ class Warehouse:
         self._warehouse_uuid = warehouse_uuid
         self._coordinates = coordinates
         self._items = items
+
+    def __repr__(self):
+        return f"{self.__class__.__name__}(warehouse_uuid={self._warehouse_uuid}, coordinates={self._coordinates}, items={self._items})"

@@ -24,7 +24,10 @@ class Drone:
         self._drone_uuid = drone_uuid
         self._current_location: tuple = None
         self._content = []
-        self._map = Map() #
+        self._map = Map()
+
+    def __repr__(self):
+        return f"{self.__class__.__name__}(drone_uuid={self._drone_uuid}, current_location={self._current_location}, content={self._content})"
 
     def load(self, product_type: Product, amount: int, warehouse_location: tuple):
         """

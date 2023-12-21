@@ -29,8 +29,10 @@ if __name__ == "__main__":
                         metavar="sortie.txt")
     args = parser.parse_args()
 
-    challenge = parse_challenge(args.challenge)
-    solution = solve(challenge)
+    game: Game = parse_challenge(args.challenge)
+    print(game.products)
+    game_wrapper = GameWrapper(game)
+    solution = solve()
     if args.output is not None:
         # Sauvegarder le fichier généré
         save_solution(args.output, solution)

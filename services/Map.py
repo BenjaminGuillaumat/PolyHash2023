@@ -20,15 +20,22 @@ class Map:
 
     _instance = None
 
-    def __new__(cls, width: int, height: int):
+    def __new__(cls):
         if cls._instance is None:
             cls._instance = super(Map, cls).__new__(cls)
-            cls._instance.width = width
-            cls._instance.height = height
+            cls._instance.width = None
+            cls._instance.height = None
             cls._instance.turn = 0
             cls._instance.max_turn = None
+            cls._instance.nb_drone = None
+            cls._instance.max_drone = None
+            cls._instance.nb_products = None
+            cls._instance.products = None
+            cls._instance.nb_warehouse = None
             cls._instance.warehouses = []
+            cls._instance.nb_orders = None
             cls._instance.orders = []
+            cls._instance
         return cls._instance
 
     def increase_turn_by(self, n: int):

@@ -16,3 +16,6 @@ class Product:
         self._product_uuid = product_uuid
         self._weight = weight
         self._location = None
+
+    def __repr__(self):
+        return f"{self.__class__.__name__}(product_uuid={self._product_uuid}, weight={self._weight}, location={self._location})"
