@@ -30,7 +30,7 @@ class Map:
             cls._instance.nb_drone = None
             cls._instance.max_drone = None
             cls._instance.nb_products = None
-            cls._instance.products = None
+            cls._instance.products = set()
             cls._instance.nb_warehouse = None
             cls._instance.warehouses = []
             cls._instance.nb_orders = None

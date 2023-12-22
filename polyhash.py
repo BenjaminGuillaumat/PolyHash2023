@@ -30,7 +30,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     game: Game = parse_challenge(args.challenge)
-    print(game.products)
     game_wrapper = GameWrapper(game)
     solution = solve()
     if args.output is not None:

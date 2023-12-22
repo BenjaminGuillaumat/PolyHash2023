@@ -1,7 +1,9 @@
 from entity.Order import Order
+from entity.Product import Product
 from entity.Warehouse import Warehouse
 from polyparser import Game
 from services.Map import Map
+import uuid
 
 """
 A class that creates the game using information retrieved by the Parser.
@@ -26,14 +28,19 @@ class GameWrapper:
         self._map.nb_orders = self._game_parameters_object.nb_orders
         self._map.nb_warehouse = self._game_parameters_object.nb_warehouse
         self._map.nb_products = self._game_parameters_object.nb_products
-        self._map.products = self._game_parameters_object.products
 
     def fill_warehouses(self):
         warehouses = self._game_parameters_object.warehouse
-        for uuid, warehouse in warehouses.items():
+        for warehouse_uuid, warehouse in warehouses.items():
             coords = warehouse["coord"]
             del warehouse["coord"]
-            warehouse_object = Warehouse(uuid, coords, warehouse)
+            products = set()
+            for product_type_id, (quantity, weight) in warehouse.items():
+                for product_number in range(quantity): # this loop is useful for creating the right number of each type of product
+                    product = Product(uuid.uuid4(), product_type_id, weight)
+                    self._map.products.add(product)
+                    products.add(product)
+            warehouse_object = Warehouse(warehouse_uuid, coords, products)
             self._map.warehouses.append(warehouse_object)
 
     def fill_orders(self):
