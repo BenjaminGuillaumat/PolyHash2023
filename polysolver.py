@@ -4,6 +4,7 @@
 """Module de résolution du projet Poly#.
 """
 from entity import Warehouse
+from entity.Product import Product
 from services.Map import Map
 
 
@@ -14,13 +15,14 @@ def solve():
     # print(map.warehouses)
     for w in map.warehouses:
         w.items
-    print(map.products)
+    # print(map.products)
     # print(map.warehouses)
     # print(map.turn)
     # print(map.max_turn)
     # print(map.orders)
     # print(map.products)
-
+    # a = map.find_warehouse_from_coordinates(0, 0)
+    # print(a)
 
 def score_solution(t):
     ...

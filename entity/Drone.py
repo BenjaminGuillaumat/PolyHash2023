@@ -29,7 +29,7 @@ class Drone:
     def __repr__(self):
         return f"{self.__class__.__name__}(drone_uuid={self._drone_uuid}, current_location={self._current_location}, content={self._content})"
 
-    def load(self, product_type: Product, amount: int, warehouse_location: tuple):
+    def load(self, product: Product, amount: int, warehouse_location: tuple):
         """
         Loads the specified number of items of the specified product type from a warehouse into the drone's inventory.
         The drone will move to the warehouse using the shortest path before loading if it's not already there.
@@ -37,16 +37,17 @@ class Drone:
 
         Parameters
         ----------
-        product_type : Product
-            The type of product to load.
+        product : Product
+            The product to load.
         amount : int
             The number of items to load.
         warehouse_location : tuple
             The geographical coordinates of the warehouse.
         """
         self._map.increase_turn_by_one()
+        self._map.codec.add_instruction("L", self._drone_uuid, product, amount, warehouse_location)
 
-    def deliver(self, product_type: Product, amount: int, customer_location: tuple):
+    def deliver(self, product: Product, amount: int, customer_location: tuple):
         """
         Delivers the specified number of items of a specified product type to a customer.
         The drone will move to the customer's location using the shortest path before delivering if it's not already there.
@@ -54,8 +55,8 @@ class Drone:
 
         Parameters
         ----------
-        product_type : Product
-            The type of product to deliver.
+        product : Product
+            The product to deliver.
         amount : int
             The number of items to deliver.
         customer_location : tuple
@@ -63,41 +64,41 @@ class Drone:
         """
         self._map.increase_turn_by_one()
 
-    def unload(self, product_type: Product, amount: int, warehouse_location: tuple):
+    def unload(self, product: Product, amount: int, warehouse_location: tuple):
         """
-            Unloads the specified number of items of a specified product type from the drone's inventory to a warehouse.
-            The drone will move to the warehouse using the shortest path before unloading if it's not already there.
-            Requires that the drone has the specified items in its inventory.
+        Unloads the specified number of items of a specified product type from the drone's inventory to a warehouse.
+        The drone will move to the warehouse using the shortest path before unloading if it's not already there.
+        Requires that the drone has the specified items in its inventory.
 
-            Parameters
-            ----------
-            product_type : Product
-                The type of product to unload.
-            amount : int
-                The number of items to unload.
-            warehouse_location : tuple
-                The geographical coordinates of the warehouse.
-            """
+        Parameters
+        ----------
+        product : Product
+            The product to unload.
+        amount : int
+            The number of items to unload.
+        warehouse_location : tuple
+            The geographical coordinates of the warehouse.
+        """
         self._map.increase_turn_by_one()
 
     def wait(self, turns: int):
         """
-            Makes the drone wait at its current location for a specified number of turns.
+        Makes the drone wait at its current location for a specified number of turns.
 
-            Parameters
-            ----------
-            turns : int
-                The number of turns the drone will wait.
-            """
+        Parameters
+        ----------
+        turns : int
+            The number of turns the drone will wait.
+        """
         self._map.increase_turn_by(turns)
 
     def move_to_destination(self, destination_coordinates: tuple):
         """
-            Moves the drone to a specified destination.
+        Moves the drone to a specified destination.
 
-            Parameters
-            ----------
-            destination_coordinates : tuple
-                The geographical coordinates of the destination.
-            """
+        Parameters
+        ----------
+        destination_coordinates : tuple
+            The geographical coordinates of the destination.
+        """
         ...

@@ -1,3 +1,6 @@
+from services.Codec import Codec
+
+
 class Map:
     """
     A class to represent a map, the game.
@@ -35,6 +38,7 @@ class Map:
             cls._instance.warehouses = []
             cls._instance.nb_orders = None
             cls._instance.orders = []
+            cls._instance.codec = Codec()
             cls._instance
         return cls._instance
 
@@ -52,3 +56,10 @@ class Map:
     def increase_turn_by_one(self):
         # Increases the real game time by 1 times
         self.turn += 1
+
+
+    def find_warehouse_from_coordinates(self, x, y):
+        for warehouse in self.warehouses:
+            if warehouse._coordinates == (x, y):
+                return warehouse
+        return None
