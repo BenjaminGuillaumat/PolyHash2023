@@ -52,7 +52,7 @@ def parse_challenge(filename: str) -> object:
         for i in range(1, game.nb_warehouse[0] + 1):
             warehouse_coord = [int(v) for v in f.readline().split()]
             game.warehouse[i] = {}
-            game.warehouse[i]['coord'] = warehouse_coord
+            game.warehouse[i]['coord'] = tuple(warehouse_coord)
             warehouse_products = [int(v) for v in f.readline().split()]
             n = 1
             for j in warehouse_products:
@@ -67,7 +67,7 @@ def parse_challenge(filename: str) -> object:
         for i in range(1, game.nb_orders[0] + 1):
             orders_coord = [int(v) for v in f.readline().split()]
             game.orders[i] = {}
-            game.orders[i]['coord'] = orders_coord
+            game.orders[i]['coord'] = tuple(orders_coord)
 
             nb_order_products = [int(v) for v in f.readline().split()]
             game.orders[i]['nb_products'] = nb_order_products

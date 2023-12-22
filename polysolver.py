@@ -3,12 +3,18 @@
 
 """Module de résolution du projet Poly#.
 """
+from services.Map import Map
 
 
-def solve(challenge):
+def solve():
     """Résout un challenge donné.
     """
-    ...
+    map = Map()
+    print(map.warehouses)
+    print(map.turn)
+    print(map.max_turn)
+    print(map.orders)
+    print(map.products)
 
 
 def score_solution(t):

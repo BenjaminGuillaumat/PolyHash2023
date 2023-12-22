@@ -3,11 +3,12 @@
 
 """Module principal pour la mise en oeuvre du projet Poly#.
 """
-
+from services.Map import Map
 # Vous pouvez structurer votre code en modules pour améliorer la
 # compréhension et faciliter le travail collaboratif
 from polyparser import parse_challenge, Game
 from polysolver import solve, score_solution, save_solution
+from wrapper.GameWrapper import GameWrapper
 
 if __name__ == "__main__":
     # On fournit ici un exemple permettant de passer un simple
@@ -28,11 +29,10 @@ if __name__ == "__main__":
                         metavar="sortie.txt")
     args = parser.parse_args()
 
-    challenge: Game = parse_challenge(args.challenge)
-    # print(f"challege: {challenge}")
-    # print(f"height: {challenge.height}")
-    print(f"{challenge.nb_warehouse}")
-    solution = solve(challenge)
+    game: Game = parse_challenge(args.challenge)
+    print(game.products)
+    game_wrapper = GameWrapper(game)
+    solution = solve()
     if args.output is not None:
         # Sauvegarder le fichier généré
         save_solution(args.output, solution)
