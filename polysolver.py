@@ -6,15 +6,13 @@
 from entity import Warehouse
 from entity.Product import Product
 from services.Map import Map
+from services.OrdersScheduler import OrdersScheduler
 
 
 def solve():
     """Résout un challenge donné.
     """
-    map = Map()
-    # print(map.warehouses)
-    for w in map.warehouses:
-        w.items
+    OrdersScheduler()
     # print(map.products)
     # print(map.warehouses)
     # print(map.turn)

@@ -39,7 +39,7 @@ def parse_challenge(filename: str) -> object:
 
         # line 3 - PRODUCT-TYPE - parse
         products = [int(v) for v in f.readline().split()]
-        product_id_type = 1
+        product_id_type = 0
         for weight in products:
             game.products[product_id_type] = weight
             product_id_type += 1

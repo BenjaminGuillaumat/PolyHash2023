@@ -8,6 +8,7 @@ from services.Map import Map
 # compréhension et faciliter le travail collaboratif
 from polyparser import parse_challenge, Game
 from polysolver import solve, score_solution, save_solution
+from services.Visualisation import Visualisation
 from wrapper.GameWrapper import GameWrapper
 
 if __name__ == "__main__":
@@ -31,6 +32,7 @@ if __name__ == "__main__":
 
     game: Game = parse_challenge(args.challenge)
     game_wrapper = GameWrapper(game)
+    # vis = Visualisation(10).show()
     solution = solve()
     if args.output is not None:
         # Sauvegarder le fichier généré

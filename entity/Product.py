@@ -8,7 +8,7 @@ class Product:
         A unique identifier for the product.
     product_type_id: int
         An identifier for product type
-    _weight : int
+    weight : int
         The weight of the product.
     _location : NoneType or Warehouse, Customer, tuple
         The location of the product, initially set to None.
@@ -17,8 +17,8 @@ class Product:
     def __init__(self, product_uuid: int, _product_type_id: int, weight: int):
         self._product_uuid = product_uuid
         self.product_type_id = _product_type_id
-        self._weight = weight
+        self.weight = weight
         self._location = None
 
     def __repr__(self):
-        return f"{self.__class__.__name__}(product_type_id={self.product_type_id}, weight={self._weight}, location={self._location})"
+        return f"{self.__class__.__name__}(product_type_id={self.product_type_id}, weight={self.weight}, location={self._location})"

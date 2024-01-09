@@ -19,6 +19,8 @@ class Map:
         A list to store warehouse objects located on the map.
     orders : list
         A list to store order objects to be fulfilled during the game.
+    product_type_with_weight: dict
+        Command
     """
 
     _instance = None
@@ -31,14 +33,14 @@ class Map:
             cls._instance.turn = 0
             cls._instance.max_turn = None
             cls._instance.nb_drone = None
-            cls._instance.max_drone = None
+            cls._instance.max_weight_drone = None
             cls._instance.nb_products = None
             cls._instance.products = set()
             cls._instance.nb_warehouse = None
             cls._instance.warehouses = []
             cls._instance.nb_orders = None
             cls._instance.orders = []
-            cls._instance.codec = Codec()
+            cls._instance.product_type_with_weight = None
             cls._instance
         return cls._instance
 

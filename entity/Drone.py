@@ -1,3 +1,6 @@
+import math
+from cmath import sqrt
+
 from services.Map import Map
 from entity.Product import Product
 
@@ -10,9 +13,9 @@ class Drone:
     ----------
     _drone_uuid : int
         A unique identifier for the drone.
-    _current_location : tuple or None
+    current_location : tuple or None
         The current x,y coordinates of the drone, represented as a tuple.
-    _content : list
+    content : list
         A list representing the contents carried by the drone.
         The drone will carry Products
     _map : Map
@@ -21,13 +24,15 @@ class Drone:
     """
 
     def __init__(self, drone_uuid: int):
-        self._drone_uuid = drone_uuid
-        self._current_location: tuple = None
-        self._content = []
         self._map = Map()
+        self._drone_uuid = drone_uuid
+        self.current_location: tuple = None
+        self.content = []
+        self.current_weight = 0
+        self.max_weight = self._map.max_weight_drone
 
     def __repr__(self):
-        return f"{self.__class__.__name__}(drone_uuid={self._drone_uuid}, current_location={self._current_location}, content={self._content})"
+        return f"{self.__class__.__name__}(drone_uuid={self._drone_uuid}, current_location={self.current_location}, content={self.content})"
 
     def load(self, product: Product, amount: int, warehouse_location: tuple):
         """
@@ -44,6 +49,7 @@ class Drone:
         warehouse_location : tuple
             The geographical coordinates of the warehouse.
         """
+        # attention il faut incrémenter le poids
         self._map.increase_turn_by_one()
         self._map.codec.add_instruction("L", self._drone_uuid, product, amount, warehouse_location)
 
@@ -62,6 +68,7 @@ class Drone:
         customer_location : tuple
             The geographical coordinates of the customer's location.
         """
+        # reinit le poids au déchargmenet
         self._map.increase_turn_by_one()
 
     def unload(self, product: Product, amount: int, warehouse_location: tuple):
@@ -101,4 +108,9 @@ class Drone:
         destination_coordinates : tuple
             The geographical coordinates of the destination.
         """
-        ...
+        f = math.sqrt((abs(self.current_location[0] - self.current_location[1]))**2 + (abs(destination_coordinates[0] - destination_coordinates[1]))**2)
+        turn_increased = math.ceil(f)
+        self._map.increase_turn_by(turn_increased)
+        print(f"{turn_increased} increased")
+        self.current_location = destination_coordinates
+        print(self._map.turn)

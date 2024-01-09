@@ -18,12 +18,13 @@ class GameWrapper:
         self.fill_params()
         self.fill_warehouses()
         self.fill_orders()
+        self._map.product_type_with_weight = self._game_parameters_object.products
 
     def fill_params(self):
         self._map.width = self._game_parameters_object.width
         self._map.height = self._game_parameters_object.height
         self._map.max_turn = self._game_parameters_object.turn
-        self._map.max_drone = self._game_parameters_object.max_drone
+        self._map.max_weight_drone = self._game_parameters_object.max_drone
         self._map.nb_drone = self._game_parameters_object.nb_drone
         self._map.nb_orders = self._game_parameters_object.nb_orders
         self._map.nb_warehouse = self._game_parameters_object.nb_warehouse
