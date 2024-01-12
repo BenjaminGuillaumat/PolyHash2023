@@ -92,6 +92,7 @@ class Drone:
         for _ in self.content:
             self._map.increase_turn_by_one()
         self.content = dict()
+        self.current_weight = 0
 
     def wait(self, turns: int):
         """

@@ -32,7 +32,6 @@ class OrdersScheduler:
     #         #         print(self.map.turn)
 
     def setup_orders(self):
-        i = 0
         drone = Drone(1)
         drone.current_location = (4,1)
         for order in self._orders:
@@ -45,14 +44,13 @@ class OrdersScheduler:
 
                     for k,v in products_to_load.items(): #k=2, v= le produit
                         product_recovered = len(v) # 1
-                        order.items_to_recover[k] -= product_recovered
                         if product_recovered > 0:
-                            warehouse.items[k].pop(0) # products deleted
                             if drone.can_load(k,product_recovered):
+                                order.items_to_recover[k] -= product_recovered
+                                warehouse.items[k] = warehouse.items[k][slice(product_recovered, len(warehouse.items[k]))] # products deleted
                                 drone.load(k,product_recovered,products_to_load[k])
-                                i += 1
                             else:
                                 drone.move_to_destination(order.destination_coordinates)
                                 drone.unload()
-            drone.unload()
+            drone.unload() # faire attention
 
