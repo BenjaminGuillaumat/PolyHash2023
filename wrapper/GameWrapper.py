@@ -32,24 +32,36 @@ class GameWrapper:
 
     def fill_warehouses(self):
         warehouses = self._game_parameters_object.warehouse
+        print(warehouses)
         for warehouse_uuid, warehouse in warehouses.items():
+            print(warehouse_uuid,warehouse)
             coords = warehouse["coord"]
             del warehouse["coord"]
-            products = set()
+            products = dict()
             for product_type_id, (quantity, weight) in warehouse.items():
+                print(product_type_id, (quantity, weight))
                 for product_number in range(quantity): # this loop is useful for creating the right number of each type of product
                     product = Product(uuid.uuid4(), product_type_id, weight)
-                    self._map.products.add(product)
-                    products.add(product)
+                    self._map.products.add(product) #Inutile pour l'instant
+                    if products.get(product_type_id) is not None:
+                        products[product_type_id].append(product)
+                    else:
+                        products[product_type_id] = [product]
             warehouse_object = Warehouse(warehouse_uuid, coords, products)
             self._map.warehouses.append(warehouse_object)
 
     def fill_orders(self):
         orders = self._game_parameters_object.orders
         for uuid, order in orders.items():
+            dico = dict()
             coords = order["coord"]
             del order["coord"]
             nb_products = order["nb_products"]
             products = order["products"]
-            order_object = Order(uuid, coords, products, nb_products)
+            for product_id in products :
+                if dico.get(product_id) is not None:
+                    dico[product_id] += 1
+                else :
+                    dico[product_id] = 1
+            order_object = Order(uuid, coords, products, dico, nb_products, self._map)
             self._map.orders.append(order_object)

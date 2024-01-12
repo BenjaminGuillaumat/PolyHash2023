@@ -26,15 +26,15 @@ class Drone:
     def __init__(self, drone_uuid: int):
         self._map = Map()
         self._drone_uuid = drone_uuid
-        self.current_location: tuple = None
-        self.content = []
+        self.current_location: tuple = None #Inutile pour l'instant : on ne cherche pas à savoir où est chaque drone
+        self.content = dict()
         self.current_weight = 0
         self.max_weight = self._map.max_weight_drone
 
     def __repr__(self):
         return f"{self.__class__.__name__}(drone_uuid={self._drone_uuid}, current_location={self.current_location}, content={self.content})"
 
-    def load(self, product: Product, amount: int, warehouse_location: tuple):
+    def load(self, product_type_id: int, amount: int, products: list, warehouse_location: tuple = None):
         """
         Loads the specified number of items of the specified product type from a warehouse into the drone's inventory.
         The drone will move to the warehouse using the shortest path before loading if it's not already there.
@@ -42,18 +42,21 @@ class Drone:
 
         Parameters
         ----------
-        product : Product
-            The product to load.
+        product_type : Product
+            The type of product to load.
         amount : int
             The number of items to load.
         warehouse_location : tuple
             The geographical coordinates of the warehouse.
         """
-        # attention il faut incrémenter le poids
         self._map.increase_turn_by_one()
-        self._map.codec.add_instruction("L", self._drone_uuid, product, amount, warehouse_location)
+        if self.content.get(product_type_id) is not None:
+            self.content[product_type_id] += products
+        else:
+            self.content[product_type_id] = products
+        self.current_weight += self._map.product_type_with_weight[product_type_id] * amount
 
-    def deliver(self, product: Product, amount: int, customer_location: tuple):
+    def deliver(self, product_type: Product, amount: int, customer_location: tuple):
         """
         Delivers the specified number of items of a specified product type to a customer.
         The drone will move to the customer's location using the shortest path before delivering if it's not already there.
@@ -61,8 +64,8 @@ class Drone:
 
         Parameters
         ----------
-        product : Product
-            The product to deliver.
+        product_type : Product
+            The type of product to deliver.
         amount : int
             The number of items to deliver.
         customer_location : tuple
@@ -71,22 +74,24 @@ class Drone:
         # reinit le poids au déchargmenet
         self._map.increase_turn_by_one()
 
-    def unload(self, product: Product, amount: int, warehouse_location: tuple):
+    def unload(self, product_type: Product, amount: int, warehouse_location: tuple):
         """
         Unloads the specified number of items of a specified product type from the drone's inventory to a warehouse.
         The drone will move to the warehouse using the shortest path before unloading if it's not already there.
         Requires that the drone has the specified items in its inventory.
 
-        Parameters
-        ----------
-        product : Product
-            The product to unload.
-        amount : int
-            The number of items to unload.
-        warehouse_location : tuple
-            The geographical coordinates of the warehouse.
-        """
-        self._map.increase_turn_by_one()
+            Parameters
+            ----------
+            product_type : Product
+                The type of product to unload.
+            amount : int
+                The number of items to unload.
+            warehouse_location : tuple
+                The geographical coordinates of the warehouse.
+            """
+        for _ in self.content:
+            self._map.increase_turn_by_one()
+        self.content = dict()
 
     def wait(self, turns: int):
         """
@@ -114,3 +119,12 @@ class Drone:
         print(f"{turn_increased} increased")
         self.current_location = destination_coordinates
         print(self._map.turn)
+
+    def isFull(self):
+        return len(self.content) >= self.max_weight
+
+    def can_load(self,product_id,amount):
+        add_weigh = self._map.product_type_with_weight[product_id]*amount
+        if self.current_weight + add_weigh > self.max_weight:
+            return False
+        return True

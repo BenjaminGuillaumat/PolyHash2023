@@ -1,4 +1,5 @@
-from services.Codec import Codec
+from entity.Order import Order
+from entity.Warehouse import Warehouse
 
 
 class Map:
