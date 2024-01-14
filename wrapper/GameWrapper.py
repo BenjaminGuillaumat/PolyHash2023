@@ -32,14 +32,14 @@ class GameWrapper:
 
     def fill_warehouses(self):
         warehouses = self._game_parameters_object.warehouse
-        print(warehouses)
+        #print(warehouses)
         for warehouse_uuid, warehouse in warehouses.items():
-            print(warehouse_uuid,warehouse)
+            # print(warehouse_uuid,warehouse)
             coords = warehouse["coord"]
             del warehouse["coord"]
             products = dict()
             for product_type_id, (quantity, weight) in warehouse.items():
-                print(product_type_id, (quantity, weight))
+                # print(product_type_id, (quantity, weight))
                 for product_number in range(quantity): # this loop is useful for creating the right number of each type of product
                     product = Product(uuid.uuid4(), product_type_id, weight)
                     self._map.products.add(product) #Inutile pour l'instant

@@ -10,6 +10,8 @@ from polyparser import parse_challenge, Game
 from polysolver import solve, score_solution, save_solution
 from services.Visualisation import Visualisation
 from wrapper.GameWrapper import GameWrapper
+from services.Codec import Codec
+from services.Map import Map
 
 if __name__ == "__main__":
     # On fournit ici un exemple permettant de passer un simple
@@ -34,8 +36,9 @@ if __name__ == "__main__":
     game_wrapper = GameWrapper(game)
     # vis = Visualisation(10).show()
     solution = solve()
+    print(solution)
     if args.output is not None:
         # Sauvegarder le fichier généré
-        save_solution(args.output, solution)
+        save_solution(args.output,solution)
         print(f"Solution saved in {args.output}")
     print(f"Score: {score_solution(solution)}")

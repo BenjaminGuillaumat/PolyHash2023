@@ -1,5 +1,6 @@
 from entity.Drone import Drone
 from services.Map import Map
+from services.Codec import Codec
 
 
 class OrdersScheduler:
@@ -33,6 +34,7 @@ class OrdersScheduler:
 
     def setup_orders(self):
         drone = Drone(1)
+        codec = Codec()
         drone.current_location = (4,1)
         for order in self._orders:
             while not order.is_completed():
@@ -48,9 +50,22 @@ class OrdersScheduler:
                             if drone.can_load(k,product_recovered):
                                 order.items_to_recover[k] -= product_recovered
                                 warehouse.items[k] = warehouse.items[k][slice(product_recovered, len(warehouse.items[k]))] # products deleted
-                                drone.load(k,product_recovered,products_to_load[k])
+                                print(products_to_load[k])
+                                drone.load(k, product_recovered, products_to_load[k])
+                                Codec.add_instruction(codec,"L",drone.drone_uuid,k,product_recovered,warehouse.coordinates)
                             else:
                                 drone.move_to_destination(order.destination_coordinates)
+                                print(drone.content)
+                                Codec.add_instruction(codec, "D", drone.drone_uuid, drone.content, product_recovered,order.destination_coordinates)
                                 drone.unload()
+            drone.move_to_destination(order.destination_coordinates)
+            Codec.add_instruction(codec, "D", drone.drone_uuid, drone.content, product_recovered,order.destination_coordinates)
             drone.unload() # faire attention
+        # self.map.codec = codec.get_codec()
+
+        self.map.codec = codec.get_codec()
+
+    def return_codec(self):
+        return self.map.codec
+
 

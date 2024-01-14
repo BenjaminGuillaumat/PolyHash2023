@@ -11,7 +11,7 @@ class Drone:
 
     Attributes
     ----------
-    _drone_uuid : int
+    drone_uuid : int
         A unique identifier for the drone.
     current_location : tuple or None
         The current x,y coordinates of the drone, represented as a tuple.
@@ -25,14 +25,14 @@ class Drone:
 
     def __init__(self, drone_uuid: int):
         self._map = Map()
-        self._drone_uuid = drone_uuid
+        self.drone_uuid = drone_uuid
         self.current_location: tuple = None #Inutile pour l'instant : on ne cherche pas à savoir où est chaque drone
         self.content = dict()
         self.current_weight = 0
         self.max_weight = self._map.max_weight_drone
 
     def __repr__(self):
-        return f"{self.__class__.__name__}(drone_uuid={self._drone_uuid}, current_location={self.current_location}, content={self.content})"
+        return f"{self.__class__.__name__}(drone_uuid={self.drone_uuid}, current_location={self.current_location}, content={self.content})"
 
     def load(self, product_type_id: int, amount: int, products: list, warehouse_location: tuple = None):
         """
@@ -51,9 +51,9 @@ class Drone:
         """
         self._map.increase_turn_by_one()
         if self.content.get(product_type_id) is not None:
-            self.content[product_type_id] += products
+            self.content[product_type_id].append(products)
         else:
-            self.content[product_type_id] = products
+            self.content[product_type_id] = [products]
         self.current_weight += self._map.product_type_with_weight[product_type_id] * amount
 
     def deliver(self, product_type: Product, amount: int, customer_location: tuple):
@@ -117,9 +117,9 @@ class Drone:
         f = math.sqrt((abs(self.current_location[0] - self.current_location[1]))**2 + (abs(destination_coordinates[0] - destination_coordinates[1]))**2)
         turn_increased = math.ceil(f)
         self._map.increase_turn_by(turn_increased)
-        print(f"{turn_increased} increased")
+        #print(f"{turn_increased} increased")
         self.current_location = destination_coordinates
-        print(self._map.turn)
+        #print(self._map.turn)
 
     def isFull(self):
         return len(self.content) >= self.max_weight
