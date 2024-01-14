@@ -74,21 +74,12 @@ class Drone:
         # reinit le poids au déchargmenet
         self._map.increase_turn_by_one()
 
-    def unload(self, product_type: Product, amount: int, warehouse_location: tuple):
+    def unload(self):
         """
         Unloads the specified number of items of a specified product type from the drone's inventory to a warehouse.
         The drone will move to the warehouse using the shortest path before unloading if it's not already there.
         Requires that the drone has the specified items in its inventory.
-
-            Parameters
-            ----------
-            product_type : Product
-                The type of product to unload.
-            amount : int
-                The number of items to unload.
-            warehouse_location : tuple
-                The geographical coordinates of the warehouse.
-            """
+        """
         for _ in self.content:
             self._map.increase_turn_by_one()
         self.content = dict()

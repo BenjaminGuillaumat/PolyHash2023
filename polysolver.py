@@ -3,11 +3,8 @@
 
 """Module de résolution du projet Poly#.
 """
-from entity import Warehouse
-from entity.Product import Product
-from services.Map import Map
+import os
 from services.OrdersScheduler import OrdersScheduler
-from services.Codec import Codec
 
 
 def solve():
@@ -30,11 +27,15 @@ def score_solution(t):
     ...
 
 
-def save_solution(t, r):
+def save_solution(path: str, challenge_answer):
     try:
-        with open(t, 'w') as file:
-            file.write(r)
-        print(f"Les caractères ont été écrits avec succès dans le fichier {t}")
+        directory_name = path.split("/")[1]
+        file_name = path.split("/")[2]
+        if not os.path.exists(directory_name):
+            os.mkdir(directory_name)
+        with open(f"{directory_name}/{file_name}", 'w') as file:
+            file.write(challenge_answer)
+        print(f"Les caractères ont été écrits avec succès dans le fichier {path}")
     except Exception as e:
-        print(f"Erreur lors de l'écriture dans le fichier {t}: {str(e)}")
+        print(f"Erreur lors de l'écriture dans le fichier {path}: {str(e)}")
 

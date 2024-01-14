@@ -18,20 +18,6 @@ class OrdersScheduler:
         self._orders = self.map.orders
         self.setup_orders()
 
-    # def setup_orders(self):
-    #     drone = Drone(1) # setup current coords
-    #     drone.current_location = (4, 1)
-    #     for order in self._orders:
-    #         while drone.current_weight < order.weight_of_order() and drone.current_weight < drone.max_weight:
-    #             for warehouse in self.map.warehouses:
-    #                 product_recover = self.map.get_product_from_order_at_warehouse(warehouse, order)
-    #                 for product_id, products in product_recover.items():
-    #                     drone.load(products[0].product_type_id, len(products), products[0]._weight)
-    #         #
-    #         #         drone.move_to_destination(wharehouse.coordinates)
-    #         #         drone.move_to_destination((4,1))
-    #         #         print(self.map.turn)
-
     def setup_orders(self):
         drone = Drone(1)
         codec = Codec()
@@ -58,6 +44,7 @@ class OrdersScheduler:
                                 print(drone.content)
                                 Codec.add_instruction(codec, "D", drone.drone_uuid, drone.content, product_recovered,order.destination_coordinates)
                                 drone.unload()
+
             drone.move_to_destination(order.destination_coordinates)
             Codec.add_instruction(codec, "D", drone.drone_uuid, drone.content, product_recovered,order.destination_coordinates)
             drone.unload() # faire attention
