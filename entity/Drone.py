@@ -1,6 +1,7 @@
 import math
 from cmath import sqrt
 
+from entity.Order import Order
 from services.Map import Map
 from entity.Product import Product
 
@@ -23,13 +24,14 @@ class Drone:
         The map is a singleton
     """
 
-    def __init__(self, drone_uuid: int):
+    def __init__(self, drone_uuid: int, codec):
         self._map = Map()
         self.drone_uuid = drone_uuid
         self.current_location: tuple = None #Inutile pour l'instant : on ne cherche pas à savoir où est chaque drone
         self.content = dict()
         self.current_weight = 0
         self.max_weight = self._map.max_weight_drone
+        self.codec = codec
 
     def __repr__(self):
         return f"{self.__class__.__name__}(drone_uuid={self.drone_uuid}, current_location={self.current_location}, content={self.content})"
@@ -49,6 +51,7 @@ class Drone:
         warehouse_location : tuple
             The geographical coordinates of the warehouse.
         """
+        self.codec.add_instruction("L", self.drone_uuid, product_type_id, len(products), warehouse_location)
         self._map.increase_turn_by_one()
         if self.content.get(product_type_id) is not None:
             self.content[product_type_id].append(products)
@@ -56,37 +59,24 @@ class Drone:
             self.content[product_type_id] = [products]
         self.current_weight += self._map.product_type_with_weight[product_type_id] * amount
 
-    def deliver(self, product_type: Product, amount: int, customer_location: tuple):
-        """
-        Delivers the specified number of items of a specified product type to a customer.
-        The drone will move to the customer's location using the shortest path before delivering if it's not already there.
-        Requires that the drone has the specified items in its inventory.
+    def deliver(self):
+        ...
 
-        Parameters
-        ----------
-        product_type : Product
-            The type of product to deliver.
-        amount : int
-            The number of items to deliver.
-        customer_location : tuple
-            The geographical coordinates of the customer's location.
-        """
-        # reinit le poids au déchargmenet
-        self._map.increase_turn_by_one()
-
-    def unload(self):
+    def unload(self, order: Order):
         """
         Unloads the specified number of items of a specified product type from the drone's inventory to a warehouse.
         The drone will move to the warehouse using the shortest path before unloading if it's not already there.
         Requires that the drone has the specified items in its inventory.
         """
-        have_content = False
-        for _ in self.content:
-            have_content = True
-            self._map.increase_turn_by_one()
-        self.content = dict()
-        self.current_weight = 0
-        return have_content
+        if len(self.content) > 0:
+            self.codec.add_instruction("D", self.drone_uuid, self.content, None, order.destination_coordinates)
+            for _ in self.content:
+                self._map.increase_turn_by_one()
+            self.content = dict()
+            self.current_weight = 0
+
+        if order.is_completed() and self.current_location == order.destination_coordinates:
+            self.deliver()
 
     def wait(self, turns: int):
         """

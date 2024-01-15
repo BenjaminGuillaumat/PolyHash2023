@@ -11,18 +11,8 @@ def solve():
     """Résout un challenge donné.
     """
     order_scheduler = OrdersScheduler()
-    nb_actions = order_scheduler.setup_orders()
-    return (order_scheduler.return_challenge_answer(), nb_actions)
-    # print("bonjour")
-    # return Map.get_codec()
-    # print(map.products)
-    # print(map.warehouses)
-    # print(map.turn)
-    # print(map.max_turn)
-    # print(map.orders)
-    # print(map.products)
-    # a = map.find_warehouse_from_coordinates(0, 0)
-    # print(a)
+    nb_actions, challenge_answer = order_scheduler.setup_orders()
+    return (challenge_answer, nb_actions)
 
 def score_solution(t):
     ...
@@ -40,4 +30,3 @@ def save_solution(path: str, challenge_answer, nb_actions):
         print(f"Les caractères ont été écrits avec succès dans le fichier {path}")
     except Exception as e:
         print(f"Erreur lors de l'écriture dans le fichier {path}: {str(e)}")
-

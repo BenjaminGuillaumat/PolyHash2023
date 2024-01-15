@@ -1,27 +1,40 @@
-from entity.Order import Order
 from entity.Warehouse import Warehouse
 
 
 class Map:
     """
-    A class to represent a map, the game.
+    Represents a map in a drone delivery simulation game.
 
-    Attributes
+    Attributes:
     ----------
     width : int
         The width of the map.
     height : int
         The height of the map.
     turn : int
-        A counter to keep track of the number of turn or the progress of time in the game, initially set to 0.
+        A counter to keep track of the number of turns or the progress of time in the game.
     max_turn : int
         The maximum number of turns allowed in the game.
+    nb_drone : int
+        The number of drones available (max).
+    max_weight_drone : int
+        The maximum weight that a drone can carry.
+    nb_products : int
+        The total number of different products.
+    products : set
+        A set of unique products available in the game.
+    nb_warehouse : int
+        The number of warehouses on the map.
     warehouses : list
-        A list to store warehouse objects located on the map.
+        A list of Warehouse objects representing warehouses on the map.
+    nb_orders : int
+        The number of orders to be fulfilled in the game.
     orders : list
-        A list to store order objects to be fulfilled during the game.
-    product_type_with_weight: dict
-        Command
+        A list of Order objects representing customer orders.
+    product_type_with_weight : dict
+        A dictionary mapping product_id to their weights.
+    codec : Codec
+        A codec to encode the game's state and actions.
     """
 
     _instance = None
@@ -42,7 +55,7 @@ class Map:
             cls._instance.nb_orders = None
             cls._instance.orders = []
             cls._instance.product_type_with_weight = None
-            cls._instance.codec = ""
+            cls._instance.challenge_answer = ""
 
         return cls._instance
 
@@ -61,6 +74,11 @@ class Map:
         # Increases the real game time by 1 times
         self.turn += 1
 
+    def turn_number_exceeded(self):
+        exceeded = self.turn > self.max_turn
+        if exceeded:
+            print("Nombre de turn dépassé")
+        return exceeded
 
     def find_warehouse_from_coordinates(self, x, y):
         for warehouse in self.warehouses:
@@ -74,34 +92,12 @@ class Map:
                 return customer
         return None
 
-    # def get_product_from_order_at_warehouse(self, warehouse: Warehouse, order: Order):
-    #     r = dict()
-    #     # Order(order_uuid=1, destination_coordinates=(1, 1), content=[2, 0], nb_products=[2])
-    #     # Warehouse(warehouse_uuid=2, coordinates=(5, 5), items={Product_product_type_id=2, weight=5, location=None), Product_product_type_id=2, weight=5, location=None),
-    #     for product_id_of_order in order.content:
-    #         if product_id_of_order in warehouse.items.keys():
-    #             products = warehouse.items[product_id_of_order] # can have one or a lot of products
-    #             if len(products) > 0:
-    #                 if r.get(product_id_of_order) is not None:
-    #                     r[product_id_of_order] += products[0]
-    #                 else:
-    #                     r[product_id_of_order] = [products[0]]
-    #                 warehouse.items[product_id_of_order].pop(0)
-    #             else:
-    #                 print("Plus de stock, il faut chercher ailleur")
-    #         else:
-    #             print("il va falloir aller chercher autre part mdr")
-    #     return r
-
-    def get_product_from_order_at_warehouse(self, warehouse: Warehouse, order: dict): # dict = item_to_recover
+    def get_product_from_order_at_warehouse(self, warehouse: Warehouse, order: dict):
         available_products = dict()
         for product_id_of_order , amount in order.items():
             if warehouse.items.get(product_id_of_order) is not None:
                 products = warehouse.items[product_id_of_order][0:amount]
                 available_products[product_id_of_order] = products
-                # print(available_products)
             else:
                 print(f"Pas le produit {product_id_of_order} dans la warehouse")
-            # if available_products.get(product_id_of_order) is not None:
-            #     available_products[product_id_of_order]
         return available_products
