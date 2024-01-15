@@ -17,8 +17,8 @@ class Product:
     def __init__(self, product_uuid: int, _product_type_id: int, weight: int):
         self._product_uuid = product_uuid
         self.product_type_id = _product_type_id
-        self._weight = weight
-        self._location = None
+        self._weight = weight #Inutile : utiliser le self._map.product_type_with_weight
+        self._location = None # Inutile pour l'instant : on créer un méthode simple sans savoir où est chaque produit
 
     def __repr__(self):
-        return f"{self.__class__.__name__}(product_type_id={self.product_type_id}, weight={self._weight}, location={self._location})"
+        return f"{self.__class__.__name__}_product_type_id={self.product_type_id}, weight={self._weight}, location={self._location})"

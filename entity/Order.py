@@ -1,23 +1,45 @@
+from services import Map
+
+
 class Order:
     """
     A class to represent an order.
 
     Attributes
     ----------
-    _order_uuid : int
+    order_uuid : int
         A unique identifier for the order.
-    _destination_coordinates : tuple
+    destination_coordinates : tuple
         The x, y coordinates of the order's destination, represented as a tuple.
-    _content : list
+    content : list
         A list representing the products of the order.
-    _nb_products : list
-        A list representing the number of each product for the order.
+    items_to_recover: dict
+        A dict with products not yet loaded, product_id -> nb_of_products
+    nb_products : int
+        number of product in the order
     """
-    def __init__(self, order_uuid: int, destination_coordinates: tuple, content: list, nb_products: list):
-        self._order_uuid = order_uuid
-        self._destination_coordinates = destination_coordinates
-        self._content = content
-        self._nb_products = nb_products
+    def __init__(self, order_uuid: int, destination_coordinates: tuple, content: list, item_to_recover:dict,nb_products: int, map: Map):
+        self.order_uuid = order_uuid
+        self.destination_coordinates = destination_coordinates
+        self.content = content
+        self.items_to_recover = item_to_recover
+        self.nb_products = nb_products
+        self._map = map
 
     def __repr__(self):
-        return f"Order(order_uuid={self._order_uuid}, destination_coordinates={self._destination_coordinates}, content={self._content}, nb_products={self._nb_products})"
+        return f"Order(order_uuid={self.order_uuid}, destination_coordinates={self.destination_coordinates}, content={self.content}, nb_products={self.nb_products})"
+
+    def weight_of_order(self):
+        total_weight = 0
+        set_products = self._map.product_type_with_weight
+        print(self.content)
+        for product_id in self.content:
+            # filter(isTheRightProduct(), set_products)
+            total_weight += set_products[product_id]
+        return total_weight
+
+    def is_completed(self) -> bool:
+        for value in self.items_to_recover.values():
+            if value > 0:
+                return False
+        return True

@@ -3,30 +3,30 @@
 
 """Module de résolution du projet Poly#.
 """
-from entity import Warehouse
-from entity.Product import Product
-from services.Map import Map
+import os
+from services.OrdersScheduler import OrdersScheduler
 
 
 def solve():
     """Résout un challenge donné.
     """
-    map = Map()
-    # print(map.warehouses)
-    for w in map.warehouses:
-        w.items
-    # print(map.products)
-    # print(map.warehouses)
-    # print(map.turn)
-    # print(map.max_turn)
-    # print(map.orders)
-    # print(map.products)
-    # a = map.find_warehouse_from_coordinates(0, 0)
-    # print(a)
+    order_scheduler = OrdersScheduler()
+    nb_actions, challenge_answer = order_scheduler.setup_orders()
+    return (challenge_answer, nb_actions)
 
 def score_solution(t):
     ...
 
 
-def save_solution(t, r):
-    ...
+def save_solution(path: str, challenge_answer, nb_actions):
+    try:
+        directory_name = path.split("/")[1]
+        file_name = path.split("/")[2]
+        if not os.path.exists(directory_name):
+            os.mkdir(directory_name)
+        with open(f"{directory_name}/{file_name}", 'w') as file:
+            file.write(str(nb_actions)+"\n")
+            file.write(challenge_answer)
+        print(f"Les caractères ont été écrits avec succès dans le fichier {path}")
+    except Exception as e:
+        print(f"Erreur lors de l'écriture dans le fichier {path}: {str(e)}")
