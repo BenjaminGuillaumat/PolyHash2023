@@ -43,6 +43,7 @@ class Map:
             cls._instance.orders = []
             cls._instance.product_type_with_weight = None
             cls._instance.codec = ""
+
         return cls._instance
 
     def increase_turn_by(self, n: int):
@@ -100,8 +101,7 @@ class Map:
                 available_products[product_id_of_order] = products
                 # print(available_products)
             else:
-                #print("Pas le produit dans la warehouse")
-                ...
+                print(f"Pas le produit {product_id_of_order} dans la warehouse")
             # if available_products.get(product_id_of_order) is not None:
             #     available_products[product_id_of_order]
         return available_products

@@ -107,6 +107,7 @@ class Drone:
         """
         f = math.sqrt((abs(self.current_location[0] - self.current_location[1]))**2 + (abs(destination_coordinates[0] - destination_coordinates[1]))**2)
         turn_increased = math.ceil(f)
+        # turn_increased = 1
         self._map.increase_turn_by(turn_increased)
         #print(f"{turn_increased} increased")
         self.current_location = destination_coordinates

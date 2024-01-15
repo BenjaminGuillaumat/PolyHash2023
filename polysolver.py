@@ -11,7 +11,8 @@ def solve():
     """Résout un challenge donné.
     """
     order_scheduler = OrdersScheduler()
-    return order_scheduler.return_challenge_answer()
+    nb_actions = order_scheduler.setup_orders()
+    return (order_scheduler.return_challenge_answer(), nb_actions)
     # print("bonjour")
     # return Map.get_codec()
     # print(map.products)
@@ -27,13 +28,14 @@ def score_solution(t):
     ...
 
 
-def save_solution(path: str, challenge_answer):
+def save_solution(path: str, challenge_answer, nb_actions):
     try:
         directory_name = path.split("/")[1]
         file_name = path.split("/")[2]
         if not os.path.exists(directory_name):
             os.mkdir(directory_name)
         with open(f"{directory_name}/{file_name}", 'w') as file:
+            file.write(str(nb_actions)+"\n")
             file.write(challenge_answer)
         print(f"Les caractères ont été écrits avec succès dans le fichier {path}")
     except Exception as e:

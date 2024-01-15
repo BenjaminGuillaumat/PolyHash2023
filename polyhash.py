@@ -35,10 +35,10 @@ if __name__ == "__main__":
     game: Game = parse_challenge(args.challenge)
     game_wrapper = GameWrapper(game)
     # vis = Visualisation(10).show()
-    solution = solve()
+    solution, nb_actions = solve()
     print(solution)
     if args.output is not None:
         # Sauvegarder le fichier généré
-        save_solution(args.output,solution)
+        save_solution(args.output,solution,nb_actions)
         print(f"Solution saved in {args.output}")
     print(f"Score: {score_solution(solution)}")

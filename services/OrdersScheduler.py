@@ -15,7 +15,6 @@ class OrdersScheduler:
     def __init__(self):
         self.map = Map()
         self._orders = self.map.orders
-        self.setup_orders()
 
     def setup_orders(self):
         drone = Drone(1)
@@ -30,13 +29,18 @@ class OrdersScheduler:
                     #Décrémentation de item_to_recover
 
                     for k,v in products_to_load.items(): #k=2, v= le produit
-                        product_recovered = len(v) # 1
+                        product_recovered = len(v) # 1 PROBLEME ICI AVEC K = 395 (dans warehouse 5) et ORDER N 108
                         if product_recovered > 0:
                             if drone.can_load(k,product_recovered):
                                 order.items_to_recover[k] -= product_recovered
                                 warehouse.items[k] = warehouse.items[k][slice(product_recovered, len(warehouse.items[k]))] # products deleted
                                 drone.load(k, product_recovered, products_to_load[k])
                                 codec.add_instruction("L",drone.drone_uuid,k,product_recovered,warehouse.coordinates)
+                            elif drone.can_load(k,1):
+                                order.items_to_recover[k] -= 1
+                                warehouse.items[k] = warehouse.items[k][slice(1, len(warehouse.items[k]))] # products deleted
+                                drone.load(k, 1, products_to_load[k])
+                                codec.add_instruction("L", drone.drone_uuid, k, product_recovered,warehouse.coordinates)
                             else:
                                 drone.move_to_destination(order.destination_coordinates)
                                 codec.add_instruction("D", drone.drone_uuid, drone.content, None, order.destination_coordinates)
@@ -46,6 +50,7 @@ class OrdersScheduler:
             drone.unload() # faire attention
 
         self.map.codec = codec.get_challenge_answer()
+        return codec.nb_action
 
     def return_challenge_answer(self):
         return self.map.codec
