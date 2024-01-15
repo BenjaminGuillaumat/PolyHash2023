@@ -11,7 +11,7 @@ def solve():
     """Résout un challenge donné.
     """
     order_scheduler = OrdersScheduler()
-    return OrdersScheduler.return_codec(order_scheduler)
+    return order_scheduler.return_challenge_answer()
     # print("bonjour")
     # return Map.get_codec()
     # print(map.products)

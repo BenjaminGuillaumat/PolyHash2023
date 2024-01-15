@@ -2,7 +2,6 @@ from entity.Drone import Drone
 from services.Map import Map
 from services.Codec import Codec
 
-
 class OrdersScheduler:
     """
     A class to manage and schedule orders.
@@ -36,23 +35,17 @@ class OrdersScheduler:
                             if drone.can_load(k,product_recovered):
                                 order.items_to_recover[k] -= product_recovered
                                 warehouse.items[k] = warehouse.items[k][slice(product_recovered, len(warehouse.items[k]))] # products deleted
-                                print(products_to_load[k])
                                 drone.load(k, product_recovered, products_to_load[k])
-                                Codec.add_instruction(codec,"L",drone.drone_uuid,k,product_recovered,warehouse.coordinates)
+                                codec.add_instruction("L",drone.drone_uuid,k,product_recovered,warehouse.coordinates)
                             else:
                                 drone.move_to_destination(order.destination_coordinates)
-                                print(drone.content)
-                                Codec.add_instruction(codec, "D", drone.drone_uuid, drone.content, product_recovered,order.destination_coordinates)
+                                codec.add_instruction("D", drone.drone_uuid, drone.content, None, order.destination_coordinates)
                                 drone.unload()
-
             drone.move_to_destination(order.destination_coordinates)
-            Codec.add_instruction(codec, "D", drone.drone_uuid, drone.content, product_recovered,order.destination_coordinates)
+            codec.add_instruction("D", drone.drone_uuid, drone.content, None,order.destination_coordinates)
             drone.unload() # faire attention
-        # self.map.codec = codec.get_codec()
 
-        self.map.codec = codec.get_codec()
+        self.map.codec = codec.get_challenge_answer()
 
-    def return_codec(self):
+    def return_challenge_answer(self):
         return self.map.codec
-
-

@@ -105,12 +105,3 @@ class Map:
             # if available_products.get(product_id_of_order) is not None:
             #     available_products[product_id_of_order]
         return available_products
-
-    def get_codec(self):
-        return self.codec
-
-
-    # def create_set_of_product_type_id(self):
-    #     product_id_already_in = set()
-    #     for product in self.products:
-    #         product_id_already_in.add(product.product_type_id)
