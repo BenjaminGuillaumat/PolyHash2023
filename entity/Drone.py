@@ -80,10 +80,13 @@ class Drone:
         The drone will move to the warehouse using the shortest path before unloading if it's not already there.
         Requires that the drone has the specified items in its inventory.
         """
+        have_content = False
         for _ in self.content:
+            have_content = True
             self._map.increase_turn_by_one()
         self.content = dict()
         self.current_weight = 0
+        return have_content
 
     def wait(self, turns: int):
         """

@@ -11,11 +11,9 @@ class Codec:
         match action:
             case "L":
                 self.encode_load(action, drone_uuid, product, amount, location)
-                self.nb_action += 1
             case "D":
                 self.encode_delivery(action, drone_uuid, product, location)
-                self.nb_action += 1
-
+        self.nb_action += 1
     def encode_load(self, action, drone_uuid, product, amount, warehouse_location):
         warehouse: Warehouse = self._map.find_warehouse_from_coordinates(warehouse_location[0], warehouse_location[1])
         load_string = f"{drone_uuid} {action} {warehouse.warehouse_uuid} {product} {amount}\n"
