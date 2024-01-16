@@ -41,7 +41,7 @@ class GameWrapper:
             for product_type_id, (quantity, weight) in warehouse.items():
                 # print(product_type_id, (quantity, weight))
                 for product_number in range(quantity): # this loop is useful for creating the right number of each type of product
-                    product = Product(uuid.uuid4(), product_type_id, weight)
+                    product = Product(uuid.uuid4(), product_type_id, weight, coords)
                     self._map.products.add(product) #Inutile pour l'instant
                     if products.get(product_type_id) is not None:
                         products[product_type_id].append(product)

@@ -75,7 +75,7 @@ class Drone:
             self.content = dict()
             self.current_weight = 0
 
-        if order.is_completed() and self.current_location == order.destination_coordinates:
+        if order.is_completed(order.items_to_recover) and self.current_location == order.destination_coordinates:
             self.deliver()
 
     def wait(self, turns: int):

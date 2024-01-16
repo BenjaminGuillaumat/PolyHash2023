@@ -1,3 +1,6 @@
+import math
+
+from entity import Order
 from entity.Warehouse import Warehouse
 
 
@@ -92,12 +95,47 @@ class Map:
                 return customer
         return None
 
-    def get_product_from_order_at_warehouse(self, warehouse: Warehouse, order: dict):
+    def get_product_from_order_at_warehouse(self, warehouse: Warehouse, order: dict, order_uuid: int):
         available_products = dict()
         for product_id_of_order , amount in order.items():
             if warehouse.items.get(product_id_of_order) is not None:
                 products = warehouse.items[product_id_of_order][0:amount]
                 available_products[product_id_of_order] = products
             else:
-                print(f"Pas le produit {product_id_of_order} dans la warehouse")
+                print(f"Pas le produit {product_id_of_order} dans la warehouse : {warehouse.warehouse_uuid} pour l'order : {order_uuid}")
         return available_products
+
+    def get_warehouses_to_visit(self, order: Order) -> list[Warehouse]:
+        warehouses_to_visit = []
+        warehouses = self.get_warehouses_near_coordinates(order.destination_coordinates)
+        temp_order_items_to_recover = order.items_to_recover.copy()
+        while not order.is_completed(temp_order_items_to_recover):
+            for warehouse in warehouses:
+                for product_type_id_of_order, amount in temp_order_items_to_recover.items():
+                    if amount > 0:
+                        products_objects = warehouse.items.get(product_type_id_of_order) # les produits dans le warehouse pour un type de produit
+                        if products_objects is not None: # si le produit existe dans ce warehouse
+                            amount_in_the_warehouse_from_product_type = len(products_objects)
+                            temp_order_items_to_recover[product_type_id_of_order] -= amount_in_the_warehouse_from_product_type
+                            if warehouse not in warehouses_to_visit:
+                                warehouses_to_visit.append(warehouse)
+        return warehouses_to_visit
+
+    def get_warehouse_from_coordinate(self, coordinates: tuple) -> Warehouse | None:
+        for warehouse in self.warehouses:
+            if warehouse.coordinates == coordinates:
+                return warehouse
+        return None
+
+    def get_warehouses_near_coordinates(self, coordinates: tuple) -> list[Warehouse]:
+        # List to store warehouses and their distances
+        warehouses_with_distances = []
+
+        for warehouse in self.warehouses:
+            warehouse_x, warehouse_y = warehouse.coordinates
+            distance = math.sqrt((warehouse_x - coordinates[0]) ** 2 + (warehouse_y - coordinates[1]) ** 2)
+            warehouses_with_distances.append((warehouse, distance))
+
+        warehouses_sorted = sorted(warehouses_with_distances, key=lambda x: x[1])
+
+        return [warehouse for warehouse, distance in warehouses_sorted]
