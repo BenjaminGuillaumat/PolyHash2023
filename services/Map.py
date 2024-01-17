@@ -83,21 +83,21 @@ class Map:
             print("Nombre de turn dépassé")
         return exceeded
 
-    def find_warehouse_from_coordinates(self, x, y):
-        for warehouse in self.warehouses:
-            if warehouse.coordinates == (x, y):
-                return warehouse
+    def get_order_from_coordinates(self, coordinates: tuple):
+        for order in self.orders:
+            if order.destination_coordinates == coordinates:
+                return order
         return None
 
-    def find_order_from_coordinates(self, x, y):
-        for customer in self.orders:
-            if customer.destination_coordinates == (x, y):
-                return customer
+    def get_warehouse_from_coordinate(self, coordinates: tuple) -> Warehouse | None:
+        for warehouse in self.warehouses:
+            if warehouse.coordinates == coordinates:
+                return warehouse
         return None
 
     def get_product_from_order_at_warehouse(self, warehouse: Warehouse, order: dict, order_uuid: int):
         available_products = dict()
-        for product_id_of_order , amount in order.items():
+        for product_id_of_order, amount in order.items():
             if warehouse.items.get(product_id_of_order) is not None:
                 products = warehouse.items[product_id_of_order][0:amount]
                 available_products[product_id_of_order] = products
@@ -113,19 +113,19 @@ class Map:
             for warehouse in warehouses:
                 for product_type_id_of_order, amount in temp_order_items_to_recover.items():
                     if amount > 0:
-                        products_objects = warehouse.items.get(product_type_id_of_order) # les produits dans le warehouse pour un type de produit
-                        if products_objects is not None: # si le produit existe dans ce warehouse
+                        products_objects = warehouse.items.get(product_type_id_of_order)  # les produits dans le warehouse pour un type de produit
+                        if products_objects is not None:  # si le produit existe dans ce warehouse
                             amount_in_the_warehouse_from_product_type = len(products_objects)
                             temp_order_items_to_recover[product_type_id_of_order] -= amount_in_the_warehouse_from_product_type
                             if warehouse not in warehouses_to_visit:
                                 warehouses_to_visit.append(warehouse)
         return warehouses_to_visit
 
-    def get_warehouse_from_coordinate(self, coordinates: tuple) -> Warehouse | None:
-        for warehouse in self.warehouses:
-            if warehouse.coordinates == coordinates:
-                return warehouse
-        return None
+    def get_optimised_route(self):
+        #self en utilisant get_warehouses_to_visit on va regarder quels warehouse est a faire en premier en regardant le contenu des warehouses
+        # compter, regarder on doit faire combien de load dans chaque warehouse
+            # l'endroit ou on fais le plus de load sera à faire au début car on sera proche de la position de l'order
+        ...
 
     def get_warehouses_near_coordinates(self, coordinates: tuple) -> list[Warehouse]:
         # List to store warehouses and their distances
