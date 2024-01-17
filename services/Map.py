@@ -105,6 +105,19 @@ class Map:
                 print(f"Pas le produit {product_id_of_order} dans la warehouse : {warehouse.warehouse_uuid} pour l'order : {order_uuid}")
         return available_products
 
+    def get_warehouses_near_coordinates(self, coordinates: tuple) -> list[Warehouse]:
+        # List to store warehouses and their distances
+        warehouses_with_distances = []
+
+        for warehouse in self.warehouses:
+            warehouse_x, warehouse_y = warehouse.coordinates
+            distance = math.sqrt((warehouse_x - coordinates[0]) ** 2 + (warehouse_y - coordinates[1]) ** 2)
+            warehouses_with_distances.append((warehouse, distance))
+
+        warehouses_sorted = sorted(warehouses_with_distances, key=lambda x: x[1])
+
+        return [warehouse for warehouse, distance in warehouses_sorted]
+
     def get_warehouses_to_visit(self, order: Order) -> list[Warehouse]:
         warehouses_to_visit = []
         warehouses = self.get_warehouses_near_coordinates(order.destination_coordinates)
