@@ -1,6 +1,5 @@
 from services import Map
 
-
 class Order:
     """
     A class to represent an order.
@@ -34,7 +33,6 @@ class Order:
         set_products = self._map.product_type_with_weight
         print(self.content)
         for product_id in self.content:
-            # filter(isTheRightProduct(), set_products)
             total_weight += set_products[product_id]
         return total_weight
 

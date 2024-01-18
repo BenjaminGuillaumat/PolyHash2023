@@ -74,14 +74,10 @@ class Map:
         self.turn += n
 
     def increase_turn_by_one(self):
-        # Increases the real game time by 1 times
         self.turn += 1
 
     def turn_number_exceeded(self):
-        exceeded = self.turn > self.max_turn
-        if exceeded:
-            print("Nombre de turn dépassé")
-        return exceeded
+        return self.turn > self.max_turn
 
     def get_order_from_coordinates(self, coordinates: tuple):
         for order in self.orders:
@@ -126,8 +122,8 @@ class Map:
             for warehouse in warehouses:
                 for product_type_id_of_order, amount in temp_order_items_to_recover.items():
                     if amount > 0:
-                        products_objects = warehouse.items.get(product_type_id_of_order)  # les produits dans le warehouse pour un type de produit
-                        if products_objects is not None:  # si le produit existe dans ce warehouse
+                        products_objects = warehouse.items.get(product_type_id_of_order)
+                        if products_objects is not None:
                             amount_in_the_warehouse_from_product_type = len(products_objects)
                             temp_order_items_to_recover[product_type_id_of_order] -= amount_in_the_warehouse_from_product_type
                             if warehouse not in warehouses_to_visit:
@@ -139,16 +135,3 @@ class Map:
         # compter, regarder on doit faire combien de load dans chaque warehouse
             # l'endroit ou on fais le plus de load sera à faire au début car on sera proche de la position de l'order
         ...
-
-    def get_warehouses_near_coordinates(self, coordinates: tuple) -> list[Warehouse]:
-        # List to store warehouses and their distances
-        warehouses_with_distances = []
-
-        for warehouse in self.warehouses:
-            warehouse_x, warehouse_y = warehouse.coordinates
-            distance = math.sqrt((warehouse_x - coordinates[0]) ** 2 + (warehouse_y - coordinates[1]) ** 2)
-            warehouses_with_distances.append((warehouse, distance))
-
-        warehouses_sorted = sorted(warehouses_with_distances, key=lambda x: x[1])
-
-        return [warehouse for warehouse, distance in warehouses_sorted]
