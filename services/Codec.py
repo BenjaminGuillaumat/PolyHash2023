@@ -49,7 +49,7 @@ class Codec:
             amount (int): The amount of the product to load.
             warehouse_location (tuple): The coordinates of the warehouse.
         """
-        warehouse: Warehouse = self._map.find_warehouse_from_coordinates(warehouse_location[0], warehouse_location[1])
+        warehouse: Warehouse = self._map.get_warehouse_from_coordinate(warehouse_location)
         load_string = f"{drone_uuid} {action} {warehouse.warehouse_uuid} {product} {amount}\n"
         self.challenge_answer += load_string
 
@@ -67,7 +67,7 @@ class Codec:
            This method processes each product type in the products dictionary separately.
            For each product type, it creates a string representing the delivery action.
        """
-        customer: Order = self._map.find_order_from_coordinates(customer_location[0], customer_location[1])
+        customer: Order = self._map.get_order_from_coordinates(customer_location)
         for product_type, products in products.items():
             unload_string = f"{drone_uuid} {action} {customer.order_uuid} {product_type} {len(products)}\n"
             self.challenge_answer += unload_string

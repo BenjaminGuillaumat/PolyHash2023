@@ -1,3 +1,6 @@
+import math
+
+from entity import Order
 from entity.Warehouse import Warehouse
 
 
@@ -71,33 +74,64 @@ class Map:
         self.turn += n
 
     def increase_turn_by_one(self):
-        # Increases the real game time by 1 times
         self.turn += 1
 
     def turn_number_exceeded(self):
-        exceeded = self.turn > self.max_turn
-        if exceeded:
-            print("Nombre de turn dépassé")
-        return exceeded
+        return self.turn > self.max_turn
 
-    def find_warehouse_from_coordinates(self, x, y):
+    def get_order_from_coordinates(self, coordinates: tuple):
+        for order in self.orders:
+            if order.destination_coordinates == coordinates:
+                return order
+        return None
+
+    def get_warehouse_from_coordinate(self, coordinates: tuple) -> Warehouse | None:
         for warehouse in self.warehouses:
-            if warehouse.coordinates == (x, y):
+            if warehouse.coordinates == coordinates:
                 return warehouse
         return None
 
-    def find_order_from_coordinates(self, x, y):
-        for customer in self.orders:
-            if customer.destination_coordinates == (x, y):
-                return customer
-        return None
-
-    def get_product_from_order_at_warehouse(self, warehouse: Warehouse, order: dict):
+    def get_product_from_order_at_warehouse(self, warehouse: Warehouse, order: dict, order_uuid: int):
         available_products = dict()
-        for product_id_of_order , amount in order.items():
+        for product_id_of_order, amount in order.items():
             if warehouse.items.get(product_id_of_order) is not None:
                 products = warehouse.items[product_id_of_order][0:amount]
                 available_products[product_id_of_order] = products
             else:
-                print(f"Pas le produit {product_id_of_order} dans la warehouse")
+                print(f"Pas le produit {product_id_of_order} dans la warehouse : {warehouse.warehouse_uuid} pour l'order : {order_uuid}")
         return available_products
+
+    def get_warehouses_near_coordinates(self, coordinates: tuple) -> list[Warehouse]:
+        # List to store warehouses and their distances
+        warehouses_with_distances = []
+
+        for warehouse in self.warehouses:
+            warehouse_x, warehouse_y = warehouse.coordinates
+            distance = math.sqrt((warehouse_x - coordinates[0]) ** 2 + (warehouse_y - coordinates[1]) ** 2)
+            warehouses_with_distances.append((warehouse, distance))
+
+        warehouses_sorted = sorted(warehouses_with_distances, key=lambda x: x[1])
+
+        return [warehouse for warehouse, distance in warehouses_sorted]
+
+    def get_warehouses_to_visit(self, order: Order) -> list[Warehouse]:
+        warehouses_to_visit = []
+        warehouses = self.get_warehouses_near_coordinates(order.destination_coordinates)
+        temp_order_items_to_recover = order.items_to_recover.copy()
+        while not order.is_completed(temp_order_items_to_recover):
+            for warehouse in warehouses:
+                for product_type_id_of_order, amount in temp_order_items_to_recover.items():
+                    if amount > 0:
+                        products_objects = warehouse.items.get(product_type_id_of_order)
+                        if products_objects is not None:
+                            amount_in_the_warehouse_from_product_type = len(products_objects)
+                            temp_order_items_to_recover[product_type_id_of_order] -= amount_in_the_warehouse_from_product_type
+                            if warehouse not in warehouses_to_visit:
+                                warehouses_to_visit.append(warehouse)
+        return warehouses_to_visit
+
+    def get_optimised_route(self):
+        #self en utilisant get_warehouses_to_visit on va regarder quels warehouse est a faire en premier en regardant le contenu des warehouses
+        # compter, regarder on doit faire combien de load dans chaque warehouse
+            # l'endroit ou on fais le plus de load sera à faire au début car on sera proche de la position de l'order
+        ...

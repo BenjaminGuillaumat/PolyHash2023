@@ -61,10 +61,10 @@ def parse_challenge(filename: str) -> object:
 
         # part 6 - NB ORDERS - parse
         nb_orders = [int(v) for v in f.readline().split()]
-        game.nb_orders = nb_orders
+        game.nb_orders = nb_orders[0]
 
         # part 7 - ORDERS - parse
-        for i in range(0, game.nb_orders[0]):
+        for i in range(0, game.nb_orders):
             orders_coord = [int(v) for v in f.readline().split()]
             game.orders[i] = {}
             game.orders[i]['coord'] = tuple(orders_coord)

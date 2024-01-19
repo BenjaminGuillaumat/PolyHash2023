@@ -1,6 +1,5 @@
 from services import Map
 
-
 class Order:
     """
     A class to represent an order.
@@ -34,12 +33,11 @@ class Order:
         set_products = self._map.product_type_with_weight
         print(self.content)
         for product_id in self.content:
-            # filter(isTheRightProduct(), set_products)
             total_weight += set_products[product_id]
         return total_weight
 
-    def is_completed(self) -> bool:
-        for value in self.items_to_recover.values():
+    def is_completed(self, items_to_recover: dict) -> bool:
+        for value in items_to_recover.values():
             if value > 0:
                 return False
         return True

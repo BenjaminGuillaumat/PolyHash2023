@@ -8,17 +8,17 @@ class Product:
         A unique identifier for the product.
     product_type_id: int
         An identifier for product type
-    _weight : int
+    weight : int
         The weight of the product.
-    _location : NoneType or Warehouse, Customer, tuple
+    location : NoneType or Warehouse, Customer, tuple
         The location of the product, initially set to None.
         The location can be a Warehouse or a Customer or a (coordinates tuple)
     """
-    def __init__(self, product_uuid: int, _product_type_id: int, weight: int):
+    def __init__(self, product_uuid: int, _product_type_id: int, weight: int, location: tuple):
         self._product_uuid = product_uuid
         self.product_type_id = _product_type_id
-        self._weight = weight #Inutile : utiliser le self._map.product_type_with_weight
-        self._location = None # Inutile pour l'instant : on créer un méthode simple sans savoir où est chaque produit
+        self.weight = weight
+        self.location = location
 
     def __repr__(self):
-        return f"{self.__class__.__name__}_product_type_id={self.product_type_id}, weight={self._weight}, location={self._location})"
+        return f"{self.__class__.__name__}_product_type_id={self.product_type_id}, weight={self.weight}, location={self.location})"

@@ -1,9 +1,7 @@
 import math
-from cmath import sqrt
-
 from entity.Order import Order
-from services.Map import Map
 from entity.Product import Product
+from services.Map import Map
 
 
 class Drone:
@@ -27,7 +25,7 @@ class Drone:
     def __init__(self, drone_uuid: int, codec):
         self._map = Map()
         self.drone_uuid = drone_uuid
-        self.current_location: tuple = None #Inutile pour l'instant : on ne cherche pas à savoir où est chaque drone
+        self.current_location: tuple = None
         self.content = dict()
         self.current_weight = 0
         self.max_weight = self._map.max_weight_drone
@@ -56,17 +54,20 @@ class Drone:
         if self.content.get(product_type_id) is not None:
             self.content[product_type_id].append(products)
         else:
-            self.content[product_type_id] = [products]
+            self.content[product_type_id] = products
         self.current_weight += self._map.product_type_with_weight[product_type_id] * amount
 
-    def deliver(self):
-        ...
-
-    def unload(self, order: Order):
+    def unload(self):
         """
         Unloads the specified number of items of a specified product type from the drone's inventory to a warehouse.
         The drone will move to the warehouse using the shortest path before unloading if it's not already there.
         Requires that the drone has the specified items in its inventory.
+        """
+        ...
+
+    def deliver(self, order: Order):
+        """
+        Delivers the specified number of items of a specified product type from the drone's inventory to a warehouse.
         """
         if len(self.content) > 0:
             self.codec.add_instruction("D", self.drone_uuid, self.content, None, order.destination_coordinates)
@@ -75,8 +76,8 @@ class Drone:
             self.content = dict()
             self.current_weight = 0
 
-        if order.is_completed() and self.current_location == order.destination_coordinates:
-            self.deliver()
+        # if order.is_completed(order.items_to_recover) and self.current_location == order.destination_coordinates:
+        #     self.deliver()
 
     def wait(self, turns: int):
         """
@@ -98,19 +99,18 @@ class Drone:
         destination_coordinates : tuple
             The geographical coordinates of the destination.
         """
-        f = math.sqrt((abs(self.current_location[0] - self.current_location[1]))**2 + (abs(destination_coordinates[0] - destination_coordinates[1]))**2)
+        f = math.sqrt((abs(self.current_location[0] - self.current_location[1])) ** 2 + (
+            abs(destination_coordinates[0] - destination_coordinates[1])) ** 2)
         turn_increased = math.ceil(f)
-        # turn_increased = 1
         self._map.increase_turn_by(turn_increased)
-        #print(f"{turn_increased} increased")
         self.current_location = destination_coordinates
-        #print(self._map.turn)
 
     def isFull(self):
-        return len(self.content) >= self.max_weight
+        return self.current_weight >= self.max_weight
 
-    def can_load(self,product_id,amount):
-        add_weigh = self._map.product_type_with_weight[product_id]*amount
-        if self.current_weight + add_weigh > self.max_weight:
-            return False
-        return True
+    def can_load(self, product_id, amount):
+        for i in range(amount, 0, -1):
+            add_weigh = self._map.product_type_with_weight[product_id] * i
+            if self.current_weight + add_weigh < self.max_weight:
+                return True, i
+        return False, None
