@@ -68,12 +68,15 @@ class OrdersScheduler:
     def setup_orders(self):
         codec = Codec()
         drones = self.drone_creation(codec)
+        order_by_lightweight = self.map.get_order_by_lightweight()
+        order_by_less_product = self.map.get_order_by_less_products()
+        v = self.map.mean_of_criteria(order_by_lightweight, order_by_less_product)
 
         nb_chapters = int(self.map.nb_orders / self.map.nb_drone)  # one chapter represents the fact that each drone delivered an order.
         start_chapter_id = 0
         for chapter in range(nb_chapters):  # Chaque drone d'uuid i s'occupe des commandes d'uuid i
             for drone in drones:
-                self.complete_order(drone, self.map.orders[start_chapter_id + drone.drone_uuid])
+                self.complete_order(drone, v[start_chapter_id + drone.drone_uuid])
             start_chapter_id += self.map.nb_drone
 
         self.map.codec = codec.get_challenge_answer()

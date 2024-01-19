@@ -98,7 +98,8 @@ class Map:
                 products = warehouse.items[product_id_of_order][0:amount]
                 available_products[product_id_of_order] = products
             else:
-                print(f"Pas le produit {product_id_of_order} dans la warehouse : {warehouse.warehouse_uuid} pour l'order : {order_uuid}")
+                print(
+                    f"Pas le produit {product_id_of_order} dans la warehouse : {warehouse.warehouse_uuid} pour l'order : {order_uuid}")
         return available_products
 
     def get_warehouses_near_coordinates(self, coordinates: tuple) -> list[Warehouse]:
@@ -125,13 +126,70 @@ class Map:
                         products_objects = warehouse.items.get(product_type_id_of_order)
                         if products_objects is not None:
                             amount_in_the_warehouse_from_product_type = len(products_objects)
-                            temp_order_items_to_recover[product_type_id_of_order] -= amount_in_the_warehouse_from_product_type
+                            temp_order_items_to_recover[
+                                product_type_id_of_order] -= amount_in_the_warehouse_from_product_type
                             if warehouse not in warehouses_to_visit:
                                 warehouses_to_visit.append(warehouse)
         return warehouses_to_visit
 
     def get_optimised_route(self):
-        #self en utilisant get_warehouses_to_visit on va regarder quels warehouse est a faire en premier en regardant le contenu des warehouses
+        # self en utilisant get_warehouses_to_visit on va regarder quels warehouse est a faire en premier en regardant le contenu des warehouses
         # compter, regarder on doit faire combien de load dans chaque warehouse
-            # l'endroit ou on fais le plus de load sera à faire au début car on sera proche de la position de l'order
+        # l'endroit ou on fais le plus de load sera à faire au début car on sera proche de la position de l'order
         ...
+
+    def get_order_by_lightweight(self) -> list[Order]:
+        """
+        Returns a list of Order, sorted in ascending order of Order weight
+
+        Better score for C and D challenges
+        """
+        temp_sum_of_order = []
+        for order in self.orders:
+            order_lightweight_sum = 0
+            for product_id, amount in order.items_to_recover.items():
+                order_lightweight_sum += self.product_type_with_weight[product_id] * amount
+            temp_sum_of_order.append((order_lightweight_sum, order))
+        temp_sum_of_order.sort(key=lambda x: x[0])
+        orders_sorted_by_lightweight = []
+
+        for e in temp_sum_of_order:
+            orders_sorted_by_lightweight.append(e[1])
+        return orders_sorted_by_lightweight
+
+    def get_order_by_less_products(self):
+        """
+        Returns a list of Order, sorted in ascending order of the number of products per Order
+
+        This method gives a score very close to get_order_by_lightweight
+        """
+        sum_array = []
+        for order in self.orders:
+            sum = len(order.content)
+            sum_array.append((sum, order))
+        sum_array.sort(key=lambda x: x[0])
+        temp_a = []
+        for e in sum_array:
+            temp_a.append(e[1])
+        return temp_a
+
+    def mean_of_criteria(self, l1, l2):
+        """
+        Allow to return a list of the average of lists
+
+        # Challenge B is a bit better when we :
+            # Mix of get_order_by_lightweight() and get_order_by_less_products()
+        """
+        temp_res = []
+        for i in range(len(l1)):
+            for j in range(len(l2)):
+                x: Order = l1[i]
+                y: Order = l2[j]
+                if x.order_uuid == y.order_uuid:
+                    score = i + j
+                    temp_res.append((score, x))
+        temp_res.sort(key=lambda x: x[0])
+        temp_a = []
+        for e in temp_res:
+            temp_a.append(e[1])
+        return temp_a
