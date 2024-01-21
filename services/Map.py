@@ -126,8 +126,7 @@ class Map:
                         products_objects = warehouse.items.get(product_type_id_of_order)
                         if products_objects is not None:
                             amount_in_the_warehouse_from_product_type = len(products_objects)
-                            temp_order_items_to_recover[
-                                product_type_id_of_order] -= amount_in_the_warehouse_from_product_type
+                            temp_order_items_to_recover[product_type_id_of_order] -= amount_in_the_warehouse_from_product_type
                             if warehouse not in warehouses_to_visit:
                                 warehouses_to_visit.append(warehouse)
         return warehouses_to_visit
@@ -173,7 +172,18 @@ class Map:
             temp_a.append(e[1])
         return temp_a
 
-    def mean_of_criteria(self, l1, l2):
+    def get_order_by_nb_product_type(self):
+        sum_array = []
+        for order in self.orders:
+            sum = len(order.items_to_recover)
+            sum_array.append((sum, order))
+        sum_array.sort(key=lambda x: x[0])
+        temp_a = []
+        for e in sum_array:
+            temp_a.append(e[1])
+        return temp_a
+
+    def mean_of_criteria_2(self, l1, l2):
         """
         Allow to return a list of the average of lists
 
@@ -185,7 +195,7 @@ class Map:
             for j in range(len(l2)):
                 x: Order = l1[i]
                 y: Order = l2[j]
-                if x.order_uuid == y.order_uuid:
+                if x.order_uuid == y.order_uuid :
                     score = i + j
                     temp_res.append((score, x))
         temp_res.sort(key=lambda x: x[0])
@@ -193,3 +203,40 @@ class Map:
         for e in temp_res:
             temp_a.append(e[1])
         return temp_a
+
+    def mean_of_criteria_3(self, list1, list2, list3):
+        temp_res = []
+
+        for i, (order1, order2, order3) in enumerate(zip(list1, list2, list3)):
+            sum_ind = i
+            temp_res.append((sum_ind, order1))
+
+        temp_res.sort(key=lambda x: x[0])
+        temp_a = []
+        for e in temp_res:
+            temp_a.append(e[1])
+        return temp_a
+
+
+    def get_warehouses_to_visit_v2(self, order: Order) -> list[Warehouse]:
+        """ Version 2 : Un warehouse possédant tous les éléments nécessaire sera privilégié """
+        warehouses_to_visit = []
+        warehouses = self.get_warehouses_near_coordinates(order.destination_coordinates)
+
+        for warehouse in warehouses :
+            temp_order_items_to_recover = order.items_to_recover.copy()
+            resu = 0
+            for product_type_id, amount in temp_order_items_to_recover.items() :
+                products_objects = warehouse.items.get(product_type_id)
+                if products_objects:
+                    if len(products_objects) > amount :
+                        temp_order_items_to_recover[product_type_id] -= amount
+            for product_type_id, amount in temp_order_items_to_recover.items():
+                if amount > 0:
+                    resu += 1
+            if resu == 0:
+                warehouses_to_visit.append(warehouse)
+                return warehouses_to_visit
+
+        return self.get_warehouses_to_visit(order)
+

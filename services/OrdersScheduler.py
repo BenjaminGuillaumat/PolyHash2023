@@ -34,7 +34,7 @@ class OrdersScheduler:
 
     def complete_order(self, drone, order):
         """ A drone takes care of completing an order """
-        warehouse_to_visit = self.map.get_warehouses_to_visit(order)
+        warehouse_to_visit = self.map.get_warehouses_to_visit_v2(order)
 
         warehouse_to_go_id = 0
         current_warehouse = warehouse_to_visit[warehouse_to_go_id]
@@ -70,7 +70,8 @@ class OrdersScheduler:
         drones = self.drone_creation(codec)
         order_by_lightweight = self.map.get_order_by_lightweight()
         order_by_less_product = self.map.get_order_by_less_products()
-        v = self.map.mean_of_criteria(order_by_lightweight, order_by_less_product)
+        order_by_nb_product_type = self.map.get_order_by_nb_product_type()
+        v = self.map.mean_of_criteria_3(order_by_lightweight, order_by_less_product, order_by_nb_product_type)
 
         nb_chapters = int(self.map.nb_orders / self.map.nb_drone)  # one chapter represents the fact that each drone delivered an order.
         start_chapter_id = 0
