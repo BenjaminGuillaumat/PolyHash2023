@@ -73,14 +73,14 @@ class OrdersScheduler:
         order_by_nb_product_type = self.map.get_order_by_nb_product_type()
         # order_list_d = self.map.get_order_near_coordinates(self.map.warehouses[0].coordinates)
         # order_list = self.map.mean_of_criteria_generic(order_by_less_product, order_by_lightweight)
+        # order_list = self.map.create_suborders()
+        order_list = self.map.orders
 
-        v = self.map.create_suborders()
-
-        nb_chapters = int(len(v) / self.map.nb_drone)  # one chapter represents the fact that each drone delivered an order.
+        nb_chapters = int(len(order_list) / self.map.nb_drone)  # one chapter represents the fact that each drone delivered an order.
         start_chapter_id = 0
         for chapter in range(nb_chapters):  # Chaque drone d'uuid i s'occupe des commandes d'uuid i
             for drone in drones:
-                self.complete_order(drone, v[start_chapter_id + drone.drone_uuid])
+                self.complete_order(drone, order_list[start_chapter_id + drone.drone_uuid])
             start_chapter_id += self.map.nb_drone
 
         self.map.codec = codec.get_challenge_answer()
