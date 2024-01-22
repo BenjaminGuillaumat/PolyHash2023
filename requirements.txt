@@ -1,3 +1,6 @@
 # Ce fichier contient les modules pip requis par le projet
 flake8
 pep8-naming
+
+pytest~=7.4.2
+matplotlib~=3.8.2

@@ -17,11 +17,11 @@ class Order:
     nb_products : int
         number of product in the order
     """
-    def __init__(self, order_uuid: int, destination_coordinates: tuple, content: list, item_to_recover:dict,nb_products: int, map: Map):
+    def __init__(self, order_uuid: int, destination_coordinates: tuple, content: list, nb_products: int, map: Map):
         self.order_uuid = order_uuid
         self.destination_coordinates = destination_coordinates
         self.content = content
-        self.items_to_recover = item_to_recover
+        self.items_to_recover = self.create_dict_item_to_recover()
         self.nb_products = nb_products
         self._map = map
 
@@ -42,3 +42,11 @@ class Order:
                 return False
         return True
 
+    def create_dict_item_to_recover(self):
+        dico = dict()
+        for product_id in self.content:
+            if dico.get(product_id) is not None:
+                dico[product_id] += 1
+            else:
+                dico[product_id] = 1
+        return dico

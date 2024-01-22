@@ -53,15 +53,9 @@ class GameWrapper:
     def fill_orders(self):
         orders = self._game_parameters_object.orders
         for uuid, order in orders.items():
-            dico = dict()
             coords = order["coord"]
             del order["coord"]
             nb_products = order["nb_products"]
             products = order["products"]
-            for product_id in products :
-                if dico.get(product_id) is not None:
-                    dico[product_id] += 1
-                else :
-                    dico[product_id] = 1
-            order_object = Order(uuid, coords, products, dico, nb_products, self._map)
+            order_object = Order(uuid, coords, products, nb_products, self._map)
             self._map.orders.append(order_object)
