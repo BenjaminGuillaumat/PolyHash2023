@@ -39,28 +39,33 @@ class Map:
     codec : Codec
         A codec to encode the game's state and actions.
     """
-
     _instance = None
 
     def __new__(cls):
         if cls._instance is None:
             cls._instance = super(Map, cls).__new__(cls)
-            cls._instance.width = None
-            cls._instance.height = None
-            cls._instance.turn = 0
-            cls._instance.max_turn = None
-            cls._instance.nb_drone = None
-            cls._instance.max_weight_drone = None
-            cls._instance.nb_products = None
-            cls._instance.products = set()
-            cls._instance.nb_warehouse = None
-            cls._instance.warehouses = []
-            cls._instance.nb_orders = None
-            cls._instance.orders = []
-            cls._instance.product_type_with_weight = None
-            cls._instance.challenge_answer = ""
-
+            cls._instance.initialize()
         return cls._instance
+
+    def initialize(self):
+        self.width = None
+        self.height = None
+        self.turn = 0
+        self.max_turn = None
+        self.nb_drone = None
+        self.max_weight_drone = None
+        self.nb_products = None
+        self.products = set()
+        self.nb_warehouse = None
+        self.warehouses = []
+        self.nb_orders = None
+        self.orders = []
+        self.product_type_with_weight = None
+        self.challenge_answer = ""
+
+    def reset(self):
+        """Réinitialise l'instance à son état initial."""
+        self.initialize()
 
     def increase_turn_by(self, n: int):
         """
