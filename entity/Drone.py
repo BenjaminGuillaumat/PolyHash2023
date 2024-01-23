@@ -99,8 +99,7 @@ class Drone:
         destination_coordinates : tuple
             The geographical coordinates of the destination.
         """
-        f = math.sqrt((abs(self.current_location[0] - self.current_location[1])) ** 2 + (
-            abs(destination_coordinates[0] - destination_coordinates[1])) ** 2)
+        f = math.sqrt((abs(self.current_location[0] - self.current_location[1])) ** 2 + (abs(destination_coordinates[0] - destination_coordinates[1])) ** 2)
         turn_increased = math.ceil(f)
         self._map.increase_turn_by(turn_increased)
         self.current_location = destination_coordinates

@@ -22,3 +22,5 @@ class Product:
 
     def __repr__(self):
         return f"{self.__class__.__name__}_product_type_id={self.product_type_id}, weight={self.weight}, location={self.location})"
+
+
