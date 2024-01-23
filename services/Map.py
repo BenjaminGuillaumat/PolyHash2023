@@ -157,13 +157,13 @@ class Map:
         # l'endroit ou on fais le plus de load sera à faire au début car on sera proche de la position de l'order
         ...
 
-    def create_suborders(self) -> list[Order]:
+    def create_suborders(self,large_order:int) -> list[Order]:
         from entity.SubOrder import SubOrder
         # 16 pour B record global
         # 12 record local
         res = []
         for order in self.get_order_by_lightweight():
-            if len(order.content) > 16:
+            if len(order.content) > large_order:
                 order_content: Order = order.content.copy()
                 middle_index = len(order_content) // 2
                 order_content.sort()
@@ -275,3 +275,36 @@ class Map:
 
         return self.get_warehouses_to_visit(order)
 
+    def choose_optimisation(self,*args):
+        optis = []
+        for opti in args:
+            match opti:
+                case "ONW":
+                    return self.get_order_near_coordinates(self.warehouses[0].coordinates)
+                case "LW":
+                    optis.append(self.get_order_by_lightweight())
+                case "LP":
+                    optis.append(self.get_order_by_less_products())
+                case "NP":
+                    optis.append(self.get_order_by_nb_product_type())
+
+            match opti[:2]:
+                case "SO":
+                    return self.create_suborders(int(opti[2:]))
+        return self.mean_of_criteria_generic(*optis)
+
+    def choose_warehouse(self, method, order):
+        match method:
+            case "WAI":
+                return self.get_warehouses_to_visit_where_all_is_in(order)
+            case "W":
+                return self.get_warehouses_to_visit(order)
+
+        #order_by_lightweight = self.map.get_order_by_lightweight()
+        #order_by_less_product = self.map.get_order_by_less_products()
+        #order_by_nb_product_type = self.map.get_order_by_nb_product_type()
+        #order_list = self.map.get_order_near_coordinates(self.map.warehouses[0].coordinates)
+        #order_list = self.map.mean_of_criteria_generic(order_by_lightweight, order_by_less_product)
+        #order_list = self.map.orders
+        #order_list = self.map.create_suborders()
+        #order_list = self.map.orders
