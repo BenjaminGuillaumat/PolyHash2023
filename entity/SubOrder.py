@@ -19,7 +19,6 @@ class SubOrder(Order):
     nb_products : int
         number of product in the order
     """
-
     def __init__(self, order_uuid: int, destination_coordinates: tuple, content: list, nb_products: int, map: Map):
         super().__init__(order_uuid, destination_coordinates, content, nb_products, map)
 

@@ -17,7 +17,7 @@ class Game:
         self.orders = {}
 
 
-def parse_challenge(filename: str) -> object:
+def parse_challenge(filename: str = "..\\challenges\\b_busy_day.in") -> object:
     """Lit un fichier de challenge et extrait les informations nécessaires.
     Vous pouvez choisir la structure de données structurées qui va
     représenter votre challenge: dictionnaire, objet, etc
