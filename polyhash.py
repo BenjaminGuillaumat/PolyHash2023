@@ -23,4 +23,3 @@ if __name__ == "__main__":
     if args.output is not None:
         save_solution(args.output, solution, nb_actions)
         print(f"Solution saved in {args.output}")
-    print(f"Score: {score_solution(solution)}")

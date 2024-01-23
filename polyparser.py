@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+
 """Module de parsing des fichiers d'entrée pour la mise en oeuvre du projet Poly#."""
+
+
 class Game:
+
     def __init__(self):
         self.width: int = None
         self.height: int = None

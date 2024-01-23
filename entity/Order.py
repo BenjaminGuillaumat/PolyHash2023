@@ -1,5 +1,6 @@
 from services import Map
 
+
 class Order:
     """
     A class to represent an order.
@@ -17,7 +18,8 @@ class Order:
     nb_products : int
         number of product in the order
     """
-    def __init__(self, order_uuid: int, destination_coordinates: tuple, content: list, nb_products: int, map: Map):
+
+    def __init__(self, order_uuid: int, destination_coordinates: tuple, content: list, nb_products: int, _map: Map):
         self.order_uuid = order_uuid
         self.destination_coordinates = destination_coordinates
         self.content = content
@@ -26,15 +28,8 @@ class Order:
         self._map = map
 
     def __repr__(self):
-        return f"Order(order_uuid={self.order_uuid}, destination_coordinates={self.destination_coordinates}, content={self.content}, nb_products={self.nb_products})"
-
-    def weight_of_order(self):
-        total_weight = 0
-        set_products = self._map.product_type_with_weight
-        print(self.content)
-        for product_id in self.content:
-            total_weight += set_products[product_id]
-        return total_weight
+        return (f"Order(order_uuid={self.order_uuid}, destination_coordinates={self.destination_coordinates}, "
+                f"content={self.content}, nb_products={self.nb_products})")
 
     def is_completed(self, items_to_recover: dict) -> bool:
         for value in items_to_recover.values():

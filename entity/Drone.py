@@ -10,16 +10,22 @@ class Drone:
 
     Attributes
     ----------
+    _map : Map
+        A map representing the game.
+        The map is a singleton
     drone_uuid : int
         A unique identifier for the drone.
     current_location : tuple or None
         The current x,y coordinates of the drone, represented as a tuple.
-    content : list
-        A list representing the contents carried by the drone.
+    content : dict
+        A dict representing the contents carried by the drone.
         The drone will carry Products
-    _map : Map
-        A map representing the game.
-        The map is a singleton
+    current_weight : int
+        The current weight of the drone.
+    max_weight : int
+        The maximum weight the drone can carry.
+    codec : class
+        The class of the codec.
     """
 
     def __init__(self, drone_uuid: int, codec):
@@ -42,10 +48,12 @@ class Drone:
 
         Parameters
         ----------
-        product_type : Product
+        product_type_id : Product
             The type of product to load.
         amount : int
             The number of items to load.
+        products : list
+            The products we load.
         warehouse_location : tuple
             The geographical coordinates of the warehouse.
         """
@@ -68,6 +76,11 @@ class Drone:
     def deliver(self, order: Order):
         """
         Delivers the specified number of items of a specified product type from the drone's inventory to a warehouse.
+
+        Parameters
+        ----------
+        order : Order
+            The orders than the drone will process.
         """
         if len(self.content) > 0:
             self.codec.add_instruction("D", self.drone_uuid, self.content, None, order.destination_coordinates)
@@ -75,9 +88,6 @@ class Drone:
                 self._map.increase_turn_by_one()
             self.content = dict()
             self.current_weight = 0
-
-        # if order.is_completed(order.items_to_recover) and self.current_location == order.destination_coordinates:
-        #     self.deliver()
 
     def wait(self, turns: int):
         """
@@ -99,7 +109,7 @@ class Drone:
         destination_coordinates : tuple
             The geographical coordinates of the destination.
         """
-        f = math.sqrt((abs(self.current_location[0] - self.current_location[1])) ** 2 + (abs(destination_coordinates[0] - destination_coordinates[1])) ** 2)
+        f = math.sqrt((abs(self.current_location[0] - destination_coordinates[0])) ** 2 + (abs(self.current_location[1] - destination_coordinates[1])) ** 2)
         turn_increased = math.ceil(f)
         self._map.increase_turn_by(turn_increased)
         self.current_location = destination_coordinates
@@ -108,6 +118,16 @@ class Drone:
         return self.current_weight >= self.max_weight
 
     def can_load(self, product_id, amount):
+        """
+        Check if the drone can load a new product.
+
+        Parameters
+        ----------
+        product_id : Product
+            A unique identifier for the product type.
+        amount : int
+            The number of items to load.
+        """
         for i in range(amount, 0, -1):
             add_weigh = self._map.product_type_with_weight[product_id] * i
             if self.current_weight + add_weigh < self.max_weight:

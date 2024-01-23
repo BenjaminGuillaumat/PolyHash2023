@@ -5,13 +5,24 @@ from polyparser import Game
 from services.Map import Map
 import uuid
 
-"""
-A class that creates the game using information retrieved by the Parser.
-"""
+
 class GameWrapper:
+    """
+    A class that creates the game using information retrieved by the Parser.
+
+    Attributes:
+    ----------
+    _game_parameters_object : Game
+        The game from the parser.
+    _map : Map
+        A map representing the game.
+        The map is a singleton.
+    fill_objects : def
+        Get information about the game.
+    """
     def __init__(self, game_parameters_object: Game):
         self._game_parameters_object = game_parameters_object
-        self.map = Map()  # first and only instanciation of Map
+        self.map = Map()  # first and only instancing of Map
         self.fill_objects()
 
     def fill_objects(self):
@@ -32,17 +43,15 @@ class GameWrapper:
 
     def fill_warehouses(self):
         warehouses = self._game_parameters_object.warehouse
-        #print(warehouses)
         for warehouse_uuid, warehouse in warehouses.items():
-            # print(warehouse_uuid,warehouse)
             coords = warehouse["coord"]
             del warehouse["coord"]
             products = dict()
             for product_type_id, (quantity, weight) in warehouse.items():
-                # print(product_type_id, (quantity, weight))
-                for product_number in range(quantity): # this loop is useful for creating the right number of each type of product
+                for product_number in range(quantity):
+                    # this loop is useful for creating the right number of each type of product
                     product = Product(uuid.uuid4(), product_type_id, weight, coords)
-                    self.map.products.add(product) #Inutile pour l'instant
+                    self.map.products.add(product)
                     if products.get(product_type_id) is not None:
                         products[product_type_id].append(product)
                     else:

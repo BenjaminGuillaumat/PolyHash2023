@@ -1,5 +1,5 @@
-import matplotlib.pyplot as plt
 import matplotlib.patches as patches
+import matplotlib.pyplot as plt
 
 from services.Map import Map
 
@@ -34,10 +34,12 @@ class Visualisation:
 
         for warehouse in self._map.warehouses:
             warehouse_coords = warehouse.coordinates
-            self.axs[warehouse_coords[0], warehouse_coords[1]].text(0.5, 0.5, str(f"W{warehouse.warehouse_uuid}"), fontsize=12, ha='center', va='center', color='blue')
+            self.axs[warehouse_coords[0], warehouse_coords[1]].text(0.5, 0.5, str(f"W{warehouse.warehouse_uuid}"),
+                                                                    fontsize=12, ha='center', va='center', color='blue')
         for order in self._map.orders:
             order_coords = order.destination_coordinates
-            self.axs[order_coords[0], order_coords[1]].text(0.5, 0.5, str(f"O{order.order_uuid}"), fontsize=12, ha='center', va='center', color='red')
+            self.axs[order_coords[0], order_coords[1]].text(0.5, 0.5, str(f"O{order.order_uuid}"), fontsize=12,
+                                                            ha='center', va='center', color='red')
 
     plt.tight_layout()
 

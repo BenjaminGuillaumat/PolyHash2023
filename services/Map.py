@@ -104,10 +104,14 @@ class Map:
                 available_products[product_id_of_order] = products
             else:
                 print(
-                    f"Pas le produit {product_id_of_order} dans la warehouse : {warehouse.warehouse_uuid} pour l'order : {order_uuid}")
+                    f"Pas le produit {product_id_of_order} dans la warehouse : {warehouse.warehouse_uuid}"
+                    f" pour l'order : {order_uuid}")
         return available_products
 
     def get_warehouses_near_coordinates(self, coordinates: tuple) -> list[Warehouse]:
+        """
+        Return a list of warehouses, sorted in ascending order of the distance to the order.
+        """
         warehouses_with_distances = []
 
         for warehouse in self.warehouses:
@@ -151,12 +155,6 @@ class Map:
                                 warehouses_to_visit.append(warehouse)
         return warehouses_to_visit
 
-    def get_optimised_route(self):
-        # self en utilisant get_warehouses_to_visit on va regarder quels warehouse est a faire en premier en regardant le contenu des warehouses
-        # compter, regarder on doit faire combien de load dans chaque warehouse
-        # l'endroit ou on fais le plus de load sera à faire au début car on sera proche de la position de l'order
-        ...
-
     def create_suborders(self,large_order:int) -> list[Order]:
         from entity.SubOrder import SubOrder
         # 16 pour B record global
@@ -181,8 +179,6 @@ class Map:
                 res.append(order)
         return res
 
-
-
     def get_order_by_lightweight(self) -> list[Order]:
         """
         Returns a list of Order, sorted in ascending order of Order weight
@@ -196,11 +192,7 @@ class Map:
                 order_lightweight_sum += self.product_type_with_weight[product_id] * amount
             temp_sum_of_order.append((order_lightweight_sum, order))
         temp_sum_of_order.sort(key=lambda x: x[0])
-        orders_sorted_by_lightweight = []
-
-        for e in temp_sum_of_order:
-            orders_sorted_by_lightweight.append(e[1])
-        return orders_sorted_by_lightweight
+        return list(map(lambda x: x[1], temp_sum_of_order))
 
     def get_order_by_less_products(self):
         """
@@ -208,26 +200,25 @@ class Map:
 
         This method gives a score very close to get_order_by_lightweight
         """
-        sum_array = []
+        temp_sum_nb_product_order = []
         for order in self.orders:
-            sum = len(order.content)
-            sum_array.append((sum, order))
-        sum_array.sort(key=lambda x: x[0])
-        temp_a = []
-        for e in sum_array:
-            temp_a.append(e[1])
-        return temp_a
+            order_nb_product_sum = len(order.content)
+            temp_sum_nb_product_order.append((order_nb_product_sum, order))
+        temp_sum_nb_product_order.sort(key=lambda x: x[0])
+        return list(map(lambda x: x[1], temp_sum_nb_product_order))
 
     def get_order_by_nb_product_type(self):
-        sum_array = []
+        """
+        Return a list of Order, sorted in ascending order f the number of product appearance per Order
+
+        This method gives a lower score on each example.
+        """
+        temp_sum_product_appearance_order = []
         for order in self.orders:
-            sum = len(order.items_to_recover)
-            sum_array.append((sum, order))
-        sum_array.sort(key=lambda x: x[0]) #replace with map(lambda)
-        temp_a = []
-        for e in sum_array:
-            temp_a.append(e[1])
-        return temp_a
+            order_product_appearance_sum = len(order.items_to_recover)
+            temp_sum_product_appearance_order.append((order_product_appearance_sum, order))
+            temp_sum_product_appearance_order.sort(key=lambda x: x[0])
+        return list(map(lambda x: x[1], temp_sum_product_appearance_order))
 
     def mean_of_criteria_generic(self, *args):
         """
@@ -258,13 +249,13 @@ class Map:
         warehouses_to_visit = []
         warehouses = self.get_warehouses_near_coordinates(order.destination_coordinates)
 
-        for warehouse in warehouses :
+        for warehouse in warehouses:
             temp_order_items_to_recover = order.items_to_recover.copy()
             resu = 0
             for product_type_id, amount in temp_order_items_to_recover.items():
                 products_objects = warehouse.items.get(product_type_id)
                 if products_objects:
-                    if len(products_objects) > amount :
+                    if len(products_objects) > amount:
                         temp_order_items_to_recover[product_type_id] -= amount
             for product_type_id, amount in temp_order_items_to_recover.items():
                 if amount > 0:
