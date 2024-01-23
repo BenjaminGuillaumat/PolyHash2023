@@ -275,9 +275,9 @@ class Map:
 
         return self.get_warehouses_to_visit(order)
 
-    def choose_optimisation(self,*args):
+    def choose_optimisation(self, sequence: str):
         optis = []
-        for opti in args:
+        for opti in sequence.split("/"):
             match opti:
                 case "ONW":
                     return self.get_order_near_coordinates(self.warehouses[0].coordinates)
