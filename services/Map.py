@@ -140,6 +140,9 @@ class Map:
         return [order for order, distance in orders_sorted]
 
     def get_warehouses_to_visit(self, order: Order) -> list[Warehouse]:
+        """
+        Return the list of the warehouses that the drone will visit to get the products.
+        """
         warehouses_to_visit = []
         warehouses = self.get_warehouses_near_coordinates(order.destination_coordinates)
         temp_order_items_to_recover = order.items_to_recover.copy()
@@ -155,10 +158,11 @@ class Map:
                                 warehouses_to_visit.append(warehouse)
         return warehouses_to_visit
 
-    def create_suborders(self,large_order:int) -> list[Order]:
+    def create_suborders(self, large_order: int) -> list[Order]:
+        """
+        Divide in two the orders with more than 16 products. And then return the new Order list.
+        """
         from entity.SubOrder import SubOrder
-        # 16 pour B record global
-        # 12 record local
         res = []
         for order in self.get_order_by_lightweight():
             if len(order.content) > large_order:
