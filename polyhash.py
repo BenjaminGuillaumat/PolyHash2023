@@ -36,4 +36,4 @@ if __name__ == "__main__":
     end_time = time.time()
     print(f"{end_time - start_time} seconds")
     deuxieme_mesure = mesure_memoire()
-    print(deuxieme_mesure - premiere_mesure)
+    print(f"{deuxieme_mesure - premiere_mesure} Mo")
