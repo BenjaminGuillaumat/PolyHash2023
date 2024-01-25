@@ -96,7 +96,26 @@ python .\polyhash.py ./challenges/b_busy_day.in ./res/output.txt --optimization_
 ```
 
 ## Détail stratégie et performance
+Notre stratégie a été de diviser le nombre de commandes par le nombre de drones, pour ainsi les répartir. Pour cela, 
+nous avons divisé les commandes en "chapter", chaque "chapter" comprenant n (le nombre de drones) commandes. Dans 
+chaque chapter chaque drone s'occupe de sa commande (en fonction de son numéro).
+Nous résolvons ensuite les "chapters" les uns après les autres jusqu'à finir les commandes.
 
+Pour optimiser cette stratégie, nous trions les commandes. En effet, plus une commande est terminée tôt, plus elle rapporte
+de points. Il faut donc privilégier les commandes rapides à livrer au début, avant de continuer sur les plus importantes.
+Nous trions donc les commandes selon des critères objectifs, tels que le nombre de produits, le poids total de la commande
+ainsi que la présence ou non de tous les produits dans un seul warehouse.
+
+Pour à nouveau gagner des points, nous allons attribuer plus de drones aux commandes les plus grosses, les plus longues 
+à réaliser, celles placées en fin de tri. Pour cela, nous créons des sous-commandes, en divisant la commande initiale en
+plusieurs parties.
+En combinant plusieurs optimisations, nous obtenons nos meilleurs scores.
+
+#### Performances : 
+
+Peu importe les optimisations et les simulations, notre algorithme est très rapide. Il prend moins de 1 seconde sur toutes
+les simulations.
+Pour l'espace mémoire utilisé, il va de même, allant de 6 Mo pour la simulation B à 28 Mo pour la plus grosse (la C).
 ## Description / Structure du projet
 
 ### Les entités - entity
@@ -126,7 +145,7 @@ Test test unitaire, on été réalisé et on été très utile après la refacto
 - test_drone
 - test_map
 
-Limitation du projet
+Limites du projet
 ============
 
 Notre ennemi principal durant le projet a été le temps. 

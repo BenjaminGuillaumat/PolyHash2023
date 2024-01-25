@@ -5,10 +5,19 @@
 from polyparser import parse_challenge, Game
 from polysolver import solve, save_solution
 from wrapper.GameWrapper import GameWrapper
+import time
+import psutil
+
+def mesure_memoire():
+    process = psutil.Process()
+    memoire_utilisee = process.memory_info().rss / (1024 ** 2)  # Convertir en mégaoctets
+    return memoire_utilisee
 
 if __name__ == "__main__":
     import argparse
 
+    premiere_mesure = mesure_memoire()
+    start_time = time.time()
     parser = argparse.ArgumentParser(description='Solve Poly# challenge.')
     parser.add_argument('challenge', type=str, help='challenge definition filename', metavar="challenge.txt")
     parser.add_argument('output', type=str, default=None,help='output filename', metavar="sortie.txt")
@@ -23,3 +32,8 @@ if __name__ == "__main__":
     if args.output is not None:
         save_solution(args.output, solution, nb_actions)
         print(f"Solution saved in {args.output}")
+
+    end_time = time.time()
+    print(f"{end_time - start_time} seconds")
+    deuxieme_mesure = mesure_memoire()
+    print(deuxieme_mesure - premiere_mesure)
