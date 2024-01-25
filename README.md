@@ -6,51 +6,28 @@ Projet de dévelopement logiciel en programmation python. Sujet Google Hash Code
 Description du projet
 ========================
 
-Le projet se déroule dans un monde où les livraisons d'achats en ligne ne se font plus par la poste mais par drone.
-Nous recevons des commandes clients, nous avons des entrepôts remplis de produits et nous avons des drone qui livrent les produits aux clients.
-L'objectif et de trouver la manière le plus rapide, la plus efficace pour livrer le plus de commande possible.
+Le projet se déroule dans un monde où les livraisons d'achats en ligne ne se font plus par la poste, mais par drone. 
+Nous recevons des commandes clients, nous avons des entrepôts remplis de produits, et nous avons des drones qui livrent les produits aux clients. 
+L'objectif est de trouver la manière la plus rapide, la plus efficace pour livrer le plus de commandes possible.
 
-Plan de Développement du Projet
-============
+# Plan de Développement du Projet
 
-#### Structure Globale du Code
-- **Responsable :** L'équipe
+| Tâche                                                   | Responsable       |
+|---------------------------------------------------------|-------------------|
+| **Structure Globale du Code**                           | L'équipe          |
+| **Code de la Structure Globale**                         | Florian           |
+| **Parsing du Fichier d'Entrée**                          | Benjamin, Henri   |
+| **Réflexion sur la Première Solution Naïve**            | L'équipe          |
+| **Code de la Solution Naïve**                            | Florian, Benjamin |
+| **Réflexion et Essai de Code de la Méthode Score**       | Henri             |
+| **Code de la Structure de l'Algorithme Principal (Non Naïf)** | Benjamin    |
+| **Réflexion sur l'Optimisation**                         | L'équipe          |
+| **Code des Différentes Optimisations**                   | Florian, Benjamin |
+| **Refactoring**                                         | Henri             |
+| **Code des Tests Unitaires**                             | Florian           |
+| **Code du "Command Line Interface" (CLI)**              | Florian, Benjamin |
+| **Création de Vidéos de Fin de Projet**                 | L'équipe          |
 
-#### Code de la Structure Globale
-- **Responsable :** Florian
-
-#### Parsing du Fichier d'Entrée
-- **Responsables :** Benjamin, Henri
-
-#### Réflexion sur la Première Solution Naïve
-- **Responsables :** L'équipe
-
-#### Code de la Solution Naïve
-- **Responsables :** Florian, Benjamin
-
-#### Réflexion et Essai de Code de la Méthode Score
-- **Responsable :** Henri
-
-#### Code de la Structure de l'Algorithme Principal (Non Naïf)
-- **Responsable :** Benjamin
-
-#### Réflexion sur l'Optimisation
-- **Responsables :** L'équipe
-
-#### Code des Différentes Optimisations
-- **Responsables :** Florian, Benjamin
-
-#### Refactoring
-- **Responsable :** Henri
-
-#### Code des Tests Unitaires
-- **Responsable :** Florian
-
-#### Code du "Command Line Interface" (CLI)
-- **Responsables :** Florian, Benjamin
-
-#### Création de Vidéos de Fin de Projet
-- **Responsables :** L'équipe
 
 
 ## Prodédure d'installation
@@ -123,6 +100,7 @@ python .\polyhash.py ./challenges/b_busy_day.in ./res/output.txt --optimization_
 ## Description / Structure du projet
 
 ### Les entités - entity
+Ces entités représentent les objets utiles pour la résolution du challenge.
 - Drone
 - Order
 - Product
@@ -130,17 +108,33 @@ python .\polyhash.py ./challenges/b_busy_day.in ./res/output.txt --optimization_
 - Warehouse
 
 ### Les services - services
+La Map est un singleton qui représente la seule instance du jeu en cours pendant la simulation. 
+Le Codec permet d'écrire/encoder dans un tampon/buffer chaque instruction réalisée par un drone. 
+L'OrderScheduler est le point de départ pour la résolution des challenges. 
+La Visualisation permet de visualiser les défis, fonctionnant uniquement pour des petits ensembles de données.
 - Map
 - Codec
 - OrderScheduler
 - Visualisation
 
 ### Wrapper - wrapper
+Le wrapper agit comme intermédiaire entre la Map et le parser, utilisant ce dernier pour compléter les attributs de la Map.
 - GameWrapper
 
 ### Test
+Test test unitaire, on été réalisé et on été très utile après la refactorisation pour vérifier qu'on n'avait rien cassé.
 - test_drone
 - test_map
+
+Limitation du projet
+============
+
+Notre ennemi principal durant le projet a été le temps. 
+
+Nous voulions une structure de code claire et efficace dès le début. 
+Par conséquent, nous avons eu moins de temps pour réfléchir plus précisément à des optimisations qui nous auraient fait gagner des points de score. 
+
+En revanche, nous avons une structure de projet qui nous correspond et qui nous a permis de travailler facilement et de manipuler tous les objets sans difficultés.
 
 L'équipe
 ========
