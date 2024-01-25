@@ -7,12 +7,16 @@ import os
 from services.OrdersScheduler import OrdersScheduler
 
 
-def solve():
-    """
-    Solve a challenge.
+def solve(order_optimisation_parameter: str, warehouse_optimisation_parameter: str):
+    """Solve a problem
+
+    Parameters
+    ----------
+    order
+    warehouse
     """
     order_scheduler = OrdersScheduler()
-    nb_actions, challenge_answer = order_scheduler.setup_orders()
+    nb_actions, challenge_answer = order_scheduler.setup_orders(order_optimisation_parameter, warehouse_optimisation_parameter)
     return challenge_answer, nb_actions
 
 

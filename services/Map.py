@@ -289,7 +289,7 @@ class Map:
                 case "SO":
                     return self.create_suborders(int(optimisation[2:]))
                 case _:
-                    return self.create_suborders(int(optimisation[2:]))
+                    return self.create_suborders(16)
 
         return self.mean_of_criteria_generic(*optimisations)
 

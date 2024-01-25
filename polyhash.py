@@ -3,7 +3,7 @@
 
 """Module principal pour la mise en oeuvre du projet Poly#."""
 from polyparser import parse_challenge, Game
-from polysolver import solve, score_solution, save_solution
+from polysolver import solve, save_solution
 from wrapper.GameWrapper import GameWrapper
 
 if __name__ == "__main__":
