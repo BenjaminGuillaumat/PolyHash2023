@@ -275,36 +275,34 @@ class Map:
 
         return self.get_warehouses_to_visit(order)
 
-    def choose_optimisation(self, sequence: str):
-        optis = []
-        for opti in sequence.split("/"):
-            match opti:
+    def select_the_right_order_optimisation(self, sequence: str):
+        optimisations = []
+        for optimisation in sequence.split("/"):
+            match optimisation:
                 case "ONW":
                     return self.get_order_near_coordinates(self.warehouses[0].coordinates)
                 case "LW":
-                    optis.append(self.get_order_by_lightweight())
+                    optimisations.append(self.get_order_by_lightweight())
                 case "LP":
-                    optis.append(self.get_order_by_less_products())
+                    optimisations.append(self.get_order_by_less_products())
                 case "NP":
-                    optis.append(self.get_order_by_nb_product_type())
+                    optimisations.append(self.get_order_by_nb_product_type())
+                case _:
+                    return self.get_order_by_lightweight()
 
-            match opti[:2]:
+            match optimisation[:2]:
                 case "SO":
-                    return self.create_suborders(int(opti[2:]))
-        return self.mean_of_criteria_generic(*optis)
+                    return self.create_suborders(int(optimisation[2:]))
+                case _:
+                    return self.create_suborders(int(optimisation[2:]))
 
-    def choose_warehouse(self, method, order):
-        match method:
+        return self.mean_of_criteria_generic(*optimisations)
+
+    def select_the_right_warehouse_optimisation(self, optimisation, order):
+        match optimisation:
             case "WAI":
                 return self.get_warehouses_to_visit_where_all_is_in(order)
             case "W":
                 return self.get_warehouses_to_visit(order)
-
-        #order_by_lightweight = self.map.get_order_by_lightweight()
-        #order_by_less_product = self.map.get_order_by_less_products()
-        #order_by_nb_product_type = self.map.get_order_by_nb_product_type()
-        #order_list = self.map.get_order_near_coordinates(self.map.warehouses[0].coordinates)
-        #order_list = self.map.mean_of_criteria_generic(order_by_lightweight, order_by_less_product)
-        #order_list = self.map.orders
-        #order_list = self.map.create_suborders()
-        #order_list = self.map.orders
+            case _:
+                return self.get_warehouses_to_visit(order)
