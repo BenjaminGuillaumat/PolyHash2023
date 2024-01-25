@@ -14,6 +14,7 @@ class Product:
         The location of the product, initially set to None.
         The location can be a Warehouse or a Customer or a (coordinates tuple)
     """
+
     def __init__(self, product_uuid: int, _product_type_id: int, weight: int, location: tuple):
         self._product_uuid = product_uuid
         self.product_type_id = _product_type_id
@@ -21,6 +22,5 @@ class Product:
         self.location = location
 
     def __repr__(self):
-        return f"{self.__class__.__name__}_product_type_id={self.product_type_id}, weight={self.weight}, location={self.location})"
-
-
+        return (f"{self.__class__.__name__}_product_type_id={self.product_type_id}, weight={self.weight}, "
+                f"location={self.location})")

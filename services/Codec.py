@@ -1,5 +1,7 @@
 from entity.Warehouse import Warehouse
 from entity.Order import Order
+
+
 class Codec:
     """
     The Codec class is responsible for encoding actions related to drone logistics.
@@ -11,7 +13,8 @@ class Codec:
        Initialize the Codec instance.
 
        Attributes:
-           _map (Map)
+       ----------
+           _map : (Map)
            challenge_answer (str): A string to store encoded drone instructions.
            nb_action (int): A count of the number of actions processed.
        """

@@ -18,6 +18,9 @@ class SubOrder(Order):
         A dict with products not yet loaded, product_id -> nb_of_products
     nb_products : int
         number of product in the order
+    map : Map
+        A map representing the game.
+        The map is a singleton
     """
     def __init__(self, order_uuid: int, destination_coordinates: tuple, content: list, nb_products: int, map: Map):
         super().__init__(order_uuid, destination_coordinates, content, nb_products, map)

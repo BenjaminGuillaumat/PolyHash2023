@@ -6,6 +6,14 @@ from services.Map import Map
 class OrdersScheduler:
     """
     A class to manage and schedule orders.
+
+    Attributes
+    ----------
+    map = Map
+        A map representing the game.
+        The map is a singleton.
+    _orders : list
+        The list of orders to be processed
     """
 
     def __init__(self):
@@ -15,7 +23,7 @@ class OrdersScheduler:
     def drone_creation(self, codec):
         drones = []
         for drone_id in range(self.map.nb_drone):
-            new_drone = Drone(drone_id,codec)
+            new_drone = Drone(drone_id, codec)
             new_drone.current_location = self.map.warehouses[0].coordinates
             drones.append(new_drone)
         return drones
@@ -25,7 +33,6 @@ class OrdersScheduler:
             warehouse_to_go_id += 1
             current_warehouse = warehouse_to_visit[warehouse_to_go_id]
         return current_warehouse, warehouse_to_go_id
-
 
     def complete_order(self, drone, order, warehouse_to_visit):
         """ A drone takes care of completing an order """
@@ -52,7 +59,6 @@ class OrdersScheduler:
                 current_warehouse, warehouse_to_go_id = self.visit_next_warehouse(current_warehouse, warehouse_to_go_id, warehouse_to_visit)
         drone.move_to_destination(order.destination_coordinates)
         drone.deliver(order)
-
     def setup_orders(self, order_optimisation_parameter, warehouse_optimisation_parameter):
         codec = Codec()
         drones = self.drone_creation(codec)
