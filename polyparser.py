@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+
 """Module de parsing des fichiers d'entrée pour la mise en oeuvre du projet Poly#."""
+
+
 class Game:
+
     def __init__(self):
         self.width: int = None
         self.height: int = None
@@ -17,7 +21,7 @@ class Game:
         self.orders = {}
 
 
-def parse_challenge(filename: str) -> object:
+def parse_challenge(filename: str = "..\\challenges\\b_busy_day.in") -> Game:
     """Lit un fichier de challenge et extrait les informations nécessaires.
     Vous pouvez choisir la structure de données structurées qui va
     représenter votre challenge: dictionnaire, objet, etc
@@ -39,7 +43,7 @@ def parse_challenge(filename: str) -> object:
 
         # line 3 - PRODUCT-TYPE - parse
         products = [int(v) for v in f.readline().split()]
-        product_id_type = 1
+        product_id_type = 0
         for weight in products:
             game.products[product_id_type] = weight
             product_id_type += 1
@@ -49,28 +53,28 @@ def parse_challenge(filename: str) -> object:
         game.nb_warehouse = nb_warehouse
 
         # part 5 - WAREHOUSE - parse
-        for i in range(1, game.nb_warehouse[0] + 1):
+        for i in range(0, game.nb_warehouse[0]):
             warehouse_coord = [int(v) for v in f.readline().split()]
             game.warehouse[i] = {}
             game.warehouse[i]['coord'] = tuple(warehouse_coord)
             warehouse_products = [int(v) for v in f.readline().split()]
-            n = 1
+            n = 0
             for quantity in warehouse_products:
-                game.warehouse[i][n] = (quantity, products[n - 1])
+                game.warehouse[i][n] = (quantity, products[n])
                 n += 1
 
         # part 6 - NB ORDERS - parse
         nb_orders = [int(v) for v in f.readline().split()]
-        game.nb_orders = nb_orders
+        game.nb_orders = nb_orders[0]
 
         # part 7 - ORDERS - parse
-        for i in range(1, game.nb_orders[0] + 1):
+        for i in range(0, game.nb_orders):
             orders_coord = [int(v) for v in f.readline().split()]
             game.orders[i] = {}
             game.orders[i]['coord'] = tuple(orders_coord)
 
             nb_order_products = [int(v) for v in f.readline().split()]
-            game.orders[i]['nb_products'] = nb_order_products
+            game.orders[i]['nb_products'] = nb_order_products[0]
 
             order_products = [int(v) for v in f.readline().split()]
             game.orders[i]['products'] = order_products
