@@ -111,11 +111,19 @@ Pour à nouveau gagner des points, nous allons attribuer plus de drones aux comm
 plusieurs parties.
 En combinant plusieurs optimisations, nous obtenons nos meilleurs scores.
 
-#### Performances : 
+#### Performances
 
 Peu importe les optimisations et les simulations, notre algorithme est très rapide. Il prend moins de 1 seconde sur toutes
 les simulations.
 Pour l'espace mémoire utilisé, il va de même, allant de 6 Mo pour la simulation B à 28 Mo pour la plus grosse (la C).
+
+|                          | a_example                 | b_busy_day                | c_redudancy              | d_mother_of_all_warehouses |
+|--------------------------|---------------------------|---------------------------|--------------------------|----------------------------|
+| Score                    | 236                       | 100105                    | 94753                    | 73233                      |
+| Temps d’exécution         | 0.0034210 seconds         | 0.7665758 secondes        | 0.4393482208 secondes    | 0.3413636684 secondes       |
+| Utilisation mémoire       | 0.0625 Mo                 | 6.140625 Mo               | 28.2734375 Mo            | 12.0546875 Mo               |
+
+
 ## Description / Structure du projet
 
 ### Les entités - entity
