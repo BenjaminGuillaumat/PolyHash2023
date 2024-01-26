@@ -4,3 +4,4 @@ pep8-naming
 
 pytest~=7.4.2
 matplotlib~=3.8.2
+psutil~=5.9.8

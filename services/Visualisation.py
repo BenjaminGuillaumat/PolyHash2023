@@ -14,14 +14,13 @@ class Visualisation:
     def _configure_grid(self):
         for i in range(self.size):
             for j in range(self.size):
-                # Ajuster les marques et les étiquettes des axes
-                if i == self.size - 1:  # Afficher les étiquettes des abscisses seulement sur la dernière ligne
+                if i == self.size - 1:
                     self.axs[i, j].set_xticks([0.5])
                     self.axs[i, j].set_xticklabels([j], ha='center')
                 else:
                     self.axs[i, j].set_xticks([])
 
-                if j == 0:  # Afficher les étiquettes des ordonnées seulement sur la première colonne
+                if j == 0:
                     self.axs[i, j].set_yticks([0.5])
                     self.axs[i, j].set_yticklabels([i], va='center')
                 else:
